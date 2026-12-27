@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAP module explainer</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="claude:search" content="An interactive, gamified explainer for SAP S/4HANA modules such as FI, CO, SD, MM, LE, PP, QM, PM, EWM, PS and HCM. Click a module on a ring diagram to see what it does, its key transactions and how it connects to the others, watch each end-to-end process as a short animated story, and test yourself with a quiz and a process puzzle while earning points, levels and badges. An owl guide named Sally explains each concept in speech bubbles. Warm sand, amber and burnt orange page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f9fe;--bg2:#eaf1fb;--bg3:#d9e6f8;--ink:#0b1f44;--mute:#4d5d78;--dusk:#7d94b8;--rose:#0047AF;--line:#cfdcf0}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-weight:300;font-size:clamp(32px,4.4vw,52px)}
+h2{font-weight:300;font-size:clamp(28px,3.4vw,40px);margin-bottom:8px}
+h3{font-weight:600;font-size:20px}
+p{margin:0 0 12px;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);margin-top:12px}
+nav.scroll{display:flex;gap:8px;margin-top:20px;overflow-x:auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:10px 16px;font-size:15px}
+nav a:hover{border-color:var(--rose)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:28px;align-items:start}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+svg#ring{width:100%;height:auto;display:block;max-height:640px}
+.node{cursor:pointer}
+.node circle{fill:var(--bg3);stroke:var(--dusk);stroke-width:1.5;transition:fill .2s,stroke .2s}
+.node text{fill:var(--ink);text-anchor:middle;pointer-events:none}
+.node .code{font:600 16px "Inter Tight",sans-serif}
+.node .nm{font:500 12.5px Inter,sans-serif;fill:var(--mute)}
+.node.on circle{fill:var(--rose);stroke:#FF9700;stroke-width:5}
+.node.on .code{fill:#fff}.node.on g[stroke],.node.step g[stroke]{stroke:#fff}.node.on .nm,.node.step .nm{fill:#fff}
+.node.rel circle{stroke:#FF9700;stroke-width:3}
+.node.step circle{fill:var(--rose);stroke:var(--ink);stroke-width:3}
+.node.step .code{fill:#fff}
+.node:focus{outline:none}.node:focus-visible circle{stroke:var(--ink);stroke-width:3}
+.edge{stroke:var(--line);stroke-width:1.5;fill:none;transition:stroke .2s}
+.edge.on{stroke:var(--rose);stroke-width:2.5}
+h1::after{content:"";display:block;width:84px;height:6px;background:#FF9700;border-radius:3px;margin-top:16px}
+h2::after{content:"";display:block;width:48px;height:4px;background:#FF9700;border-radius:2px;margin-top:10px}
+nav a:hover{border-color:#FF9700}
+.core circle{fill:#0b1f44;stroke:#FF9700;stroke-width:5}
+.core text{fill:#fff;text-anchor:middle}
+.panel{background:var(--bg2);border-radius:14px;padding:clamp(18px,2.4vw,28px)}
+.tag{display:inline-block;color:#fff;background:var(--rose);border-radius:6px;padding:2px 10px;font-weight:600;font-size:14px;margin-bottom:10px}
+.panel h3{font-size:clamp(24px,2.6vw,32px);font-weight:500;margin-bottom:10px}
+.panel h4{font:600 15px Inter,sans-serif;color:var(--rose);margin:18px 0 6px}
+.panel ul{margin:0;padding-left:20px}
+.panel li{margin-bottom:4px}
+.tc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px}
+.tc code{font:600 14px ui-monospace,Menlo,monospace;color:var(--rose)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:var(--ink);background:var(--bg3);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--rose)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+button.pri{background:var(--rose);color:#fff;border-color:var(--rose);font-weight:600}
+button[aria-pressed=true]{background:#FF9700;color:#0b1f44;border-color:#FF9700;font-weight:600}
+.rel-item{width:100%;text-align:left;display:block;margin-bottom:8px;font-size:15px;line-height:1.4}
+.rel-item b{color:var(--rose)}
+.b2{background:var(--bg2)}
+.procs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.st{background:var(--bg3);border-radius:12px;padding:16px;border:2px solid transparent;cursor:pointer;text-align:left;display:block;width:100%}
+.st.on{border-color:var(--rose)}
+.st .n{font:600 14px Inter;color:var(--rose)}
+.st .t{font:600 17px "Inter Tight",sans-serif;margin:4px 0 6px;display:block}
+.st .m{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.st .m span{font-size:13px;background:var(--bg);border-radius:6px;padding:2px 8px}
+.st .d{font-size:14.5px;color:var(--mute);line-height:1.45;display:block}
+.pctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.pnote{color:var(--mute);font-size:15px}
+.chat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,3vw,40px);margin-top:20px}
+@media(max-width:820px){.chat{grid-template-columns:minmax(0,1fr)}}
+label{font-size:14px;color:var(--mute);display:block;margin:14px 0 6px}
+select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg3);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+textarea{resize:vertical;min-height:52px}
+.sugg{display:flex;flex-direction:column;gap:8px}
+.sugg button{text-align:left;font-size:15px}
+.log{background:var(--bg2);border-radius:14px;padding:18px;min-height:320px;max-height:560px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.msg{white-space:pre-wrap;max-width:62ch;line-height:1.55}
+.msg.u{align-self:flex-end;background:var(--rose);color:#fff;border-radius:14px 14px 4px 14px;padding:10px 14px}
+.msg.a{background:var(--bg3);border-radius:14px 14px 14px 4px;padding:12px 16px}
+.msg.sys{color:var(--mute);font-size:15px}
+.ask{display:flex;gap:8px;margin-top:10px}
+.ask textarea{flex:1}
+.small{font-size:13px;color:var(--mute);margin-top:10px}
+.glo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 28px;margin-top:18px}
+.glo b{color:var(--rose);font-family:"Inter Tight",sans-serif;font-size:18px;display:block}
+footer{color:var(--mute);font-size:14px}
+.hud{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 2px 12px rgba(11,31,68,.06);border-bottom:4px solid #FF9700;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:10px max(5vw,16px)}
+.guide{display:flex;align-items:center;gap:10px;flex:1 1 100%}
+.otto{width:56px;height:56px;flex:none;transition:transform .25s}
+.otto .pup,.otto .brow{transition:transform .25s}
+.otto.happy{transform:rotate(-6deg)}
+.otto.wow{transform:scale(1.12)}.otto.wow .pup{transform:scale(1.25);transform-origin:40px 37px}
+.otto.sad .brow{transform:rotate(8deg);transform-origin:40px 25px}.otto.sad .pup{transform:translateY(3px)}
+.otto.think .pup{transform:translate(2px,-3px)}
+.otto.bounce{animation:bo .5s}
+@keyframes bo{40%{transform:translateY(-8px)}}
+.bub{background:var(--bg3);border-radius:4px 14px 14px 14px;padding:8px 14px;font-size:15px;line-height:1.4;max-width:70ch}
+.bub b{color:var(--rose);font-family:"Inter Tight",sans-serif}
+@media(max-width:600px){.hud{position:static}}
+.hud .lv{font:600 17px "Inter Tight",sans-serif}
+.hud .lv small{display:block;font:400 13px Inter;color:var(--mute)}
+.bar{flex:1 1 160px;height:12px;background:var(--bg3);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0047AF,#FF9700);border-radius:99px;transition:width .5s}
+.pill{font:600 15px Inter;background:var(--bg3);border-radius:99px;padding:6px 12px}
+.pill.hot{background:#FF9700;color:#0b1f44}
+.games{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 20px}
+.arena{background:var(--bg3);border-radius:18px;padding:clamp(18px,3vw,34px);min-height:360px;position:relative}
+.arena .q{font:500 clamp(22px,2.8vw,30px)/1.2 "Inter Tight",sans-serif;margin:8px 0 18px;max-width:40ch}
+.big{font:600 clamp(44px,7vw,80px)/1 "Inter Tight",sans-serif;color:var(--rose);margin:6px 0 14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.opts button{text-align:left;font-size:16px;padding:14px 16px;background:var(--bg2);border-width:2px}
+.opts button.ok{background:#1e8a5a;border-color:#1e8a5a;color:#fff}
+.opts button.no{background:#b3263f;border-color:var(--rose);color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--mute);font-size:15px}
+.fb{margin-top:16px;font-size:16px;min-height:26px}
+.fb b{color:var(--rose)}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pop{animation:pp .35s}
+@keyframes pp{50%{transform:scale(1.06)}}
+.timer{height:8px;background:var(--bg2);border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.timer i{display:block;height:100%;background:var(--rose);width:100%}
+.igcard{background:#fff;border:2px solid var(--line);border-radius:18px;padding:clamp(14px,2vw,24px);margin-top:16px}
+.igmods{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}.igmods span{color:#fff;font:600 13px Inter;border-radius:6px;padding:2px 9px}
+.igrow{display:flex;align-items:stretch;gap:6px;padding:8px 4px 12px}
+.igarrow{align-self:center;color:var(--dusk);font-size:22px;flex:none}
+.igstep{flex:1 0 140px;max-width:200px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 10px;position:relative;transition:transform .3s,border-color .3s,background .3s;opacity:.7}
+.igstep svg{width:38px;height:38px}.igstep b{font:600 15px/1.2 "Inter Tight",sans-serif}
+.igstep small{display:flex;gap:6px;align-items:center;font:600 13px ui-monospace,monospace;color:var(--mute)}.igstep small i{font-style:normal;color:#fff;border-radius:5px;padding:1px 6px;font-family:Inter}
+.ign{position:absolute;top:-10px;left:-8px;width:26px;height:26px;border-radius:50%;background:var(--dusk);color:#fff;font:700 13px/26px Inter}
+.igstep.past{opacity:1}.igstep.past .ign{background:var(--c)}
+.igstep.on{opacity:1;border-color:var(--c);background:#fff;transform:translateY(-6px);box-shadow:0 10px 24px rgba(11,31,68,.14)}.igstep.on .ign{background:var(--c)}
+.igtalk{display:grid;grid-template-columns:90px 1fr;gap:16px;align-items:start;background:var(--bg2);border-radius:14px;padding:16px;margin-top:8px}
+.igbird{width:90px;height:auto;animation:bob 3s ease-in-out infinite}
+.igtalk b{font:600 18px "Inter Tight",sans-serif;color:#1f3f6b}.igtalk p{margin:6px 0 0}.iglink{border-left:5px solid #FF9700;background:#fff;border-radius:10px;padding:8px 12px;font-size:15px}
+@media(max-width:600px){.igtalk{grid-template-columns:56px 1fr}.igbird{width:56px}}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:18px}
+.bd{background:var(--bg3);border-radius:14px;padding:14px 16px;opacity:.45}
+.bd.got{opacity:1;outline:2px solid var(--rose)}
+.bd svg{width:36px;height:36px;display:block;margin-bottom:6px}
+.bd b{display:block;font-family:"Inter Tight",sans-serif;font-size:17px}
+.bd span{font-size:14px;color:var(--mute)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#FF9700;color:#0b1f44;font:600 17px "Inter Tight",sans-serif;padding:12px 20px;border-radius:99px;z-index:20;transition:transform .3s;max-width:calc(100vw - 32px);text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:19;width:100%;height:100%}
+.pick{display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.pick>span{color:var(--mute);font-size:14px;width:80px}#igchips .pick>span{width:130px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.chips button{padding:8px 14px;min-height:44px}
+.stage.proc{grid-template-columns:minmax(0,1fr)}.stage.proc .narr{display:none}
+#pboard{background:#fff;border:2px solid var(--line);border-radius:18px;padding:clamp(14px,2vw,24px)}
+.bhead{text-align:center;margin-bottom:16px}
+.bhead h3{font:600 clamp(24px,3vw,36px)/1.1 "Inter Tight",sans-serif;color:#1f3f6b}
+.vbtn{margin-top:12px}#pvid{display:block;width:100%;max-width:1060px;margin:6px auto 0;border-radius:12px;background:#000}#pvid[hidden]{display:none}
+.bhead p{margin:6px auto 0;color:var(--mute);font-size:17px}
+.brow{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px;padding:12px 2px 14px}
+@media(max-width:900px){.brow{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.bs::before{display:none}}
+.bs{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 0 0;background:#fff;border:2px solid color-mix(in srgb,var(--c) 28%,#fff);border-radius:12px;color:var(--ink);font:inherit;min-height:0;transition:transform .3s,box-shadow .3s,border-color .3s;cursor:pointer}
+.bs:hover{border-color:var(--c)}
+.bs:not(:last-child)::before{content:"";position:absolute;right:-14px;top:108px;border:6px solid transparent;border-left:8px solid var(--ink);border-right:0}
+.bs .num{width:32px;height:32px;border-radius:99px;background:var(--c);color:#fff;font:600 16px/32px Inter;display:block}
+.bs .bt{font:600 14px/1.25 Inter;margin:8px 6px 0;hyphens:auto;overflow-wrap:break-word;min-height:2.6em;display:block}
+.bs .ico{display:block;margin:8px 0 6px}
+.bs ul{text-align:left;font-size:13px;line-height:1.35;margin:0 0 8px;padding:0 6px 0 20px;flex:1;overflow-wrap:break-word}
+.bs li{margin-bottom:6px}
+.bs .mods{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.bs .mods i{font-style:normal;font-size:12.5px;background:var(--bg2);border-radius:5px;padding:1px 6px}
+.bs .ft{display:block;width:100%;background:var(--c);color:#fff;border-radius:0 0 10px 10px;padding:8px 6px;font-size:13px}
+.bs .ft b{display:block;font:600 14.5px ui-monospace,Menlo,monospace}
+.bs.on{transform:translateY(-8px);border-color:var(--c);box-shadow:0 12px 26px rgba(11,31,68,.18);outline:3px solid var(--c);outline-offset:2px}
+.bpan{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.15fr);gap:16px;margin-top:16px}
+@media(max-width:900px){.bpan{grid-template-columns:minmax(0,1fr)}}
+.pan{border:2px solid var(--line);border-radius:12px;padding:26px 14px 14px;position:relative;background:#fff}
+.pan h5{position:absolute;top:-13px;left:50%;transform:translateX(-50%);margin:0;background:#1f3f6b;color:#fff;font:600 14px Inter;padding:4px 14px;border-radius:6px;white-space:nowrap}
+.pan.wide{margin-top:20px}
+.md{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:10px;text-align:center}
+.md div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;line-height:1.25}
+.md code,.txg code{font:600 13.5px ui-monospace,Menlo,monospace;color:#1f3f6b}
+.eq{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;text-align:center}
+.eq div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;width:66px;line-height:1.25}
+.eq em{font:600 24px Inter;font-style:normal;color:var(--mute)}
+.chev{display:flex;flex-wrap:nowrap;align-items:center;height:calc(100% - 6px);padding-top:6px}
+.chev span{background:var(--c);color:#fff;font:600 13px Inter;padding:12px 10px 12px 18px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%);margin-right:-6px;flex:1 1 0;text-align:center;white-space:nowrap}
+.chev span:first-child{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);padding-left:14px}
+.txg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.txg div{border-right:1px solid var(--line);padding:0 0 10px}
+.txg b{display:block;background:var(--bg2);text-align:center;font:600 14px Inter;padding:8px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.txg p{margin:0 12px 5px;font-size:14px}
+.leg{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:14px;font-size:14px}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.back{color:var(--rose);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;margin:20px 0}
+.kpi{background:var(--bg2);border-radius:14px;padding:16px 18px}
+.kpi b{display:block;font:600 clamp(32px,4vw,44px)/1 "Inter Tight",sans-serif;color:var(--rose)}
+.kpi span{color:var(--mute);font-size:14px}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;align-items:start}
+@media(max-width:900px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+.mcard{background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px}
+.mcard h3{font-size:18px;margin-bottom:12px}
+.brr{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:4px 10px;align-items:center;margin-bottom:8px;font-size:14px}
+.brr i{grid-column:1/-1;display:block;height:10px;border-radius:99px;background:var(--rose)}
+table.mt{width:100%;border-collapse:collapse;font-size:14px}
+.mt th{text-align:left;color:var(--mute);font-weight:600;border-bottom:2px solid var(--line);padding:8px 6px}
+.mt td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}
+.notice{font-size:13px;color:var(--mute);margin-top:10px}
+.stage{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:20px;margin-top:20px;align-items:start}
+@media(max-width:980px){.stage{grid-template-columns:minmax(0,1fr)}}
+.svgwrap{background:#fff;border:2px solid var(--line);border-radius:18px}
+#vsvg{display:block;width:100%;min-width:680px;height:auto}
+#vsvg text{font-family:Inter,sans-serif;fill:var(--ink)}
+#vsvg .h{font:600 15px Inter;fill:var(--mute)}
+#vsvg .go{cursor:pointer}
+#vsvg .go:hover circle{stroke:var(--rose)}
+#vsvg .cp{animation:cp 3.6s infinite}
+@keyframes cp{0%,100%{fill:#eaf1fb}12%{fill:#ffd9a0}}
+#vsvg .flow{stroke-dasharray:6 8;animation:fl 1.2s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-28}}
+#vsvg .tok{transition:transform .9s cubic-bezier(.5,0,.3,1)}
+#vsvg .card{transition:opacity .4s}
+.narr{background:var(--bg3);border-radius:18px;padding:20px}
+.nhead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.nhead svg{width:48px;height:48px;flex:none}
+.nhead b{font:600 21px/1.15 "Inter Tight",sans-serif}
+.ndoc{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:15px}
+.ndoc:empty{display:none}
+.ndoc b{color:var(--rose)}
+
+.presenter{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:980px) and (min-width:560px){.presenter{grid-template-columns:140px minmax(0,1fr)}}
+.bigotto{width:100%;height:auto;display:block;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.bigotto .beak{transform-origin:40px 46px}
+.bigotto.talk .beak{animation:tk .18s infinite alternate}
+@keyframes tk{to{transform:scaleY(1.5) translateY(1px)}}
+.bigotto.talk{animation:none}
+.stage.proc .speech{min-height:96px}
+.speech{background:#fff;box-shadow:0 4px 16px rgba(11,31,68,.08);color:#1a0f1f;border-radius:4px 18px 18px 18px;padding:14px 16px;position:relative;min-height:150px}
+.speech::before{content:"";position:absolute;left:-10px;top:18px;border:10px solid transparent;border-right-color:#fff;border-left:0}
+.speech b{display:block;font:600 18px/1.2 "Inter Tight",sans-serif;color:#0047AF;margin-bottom:6px}
+.speech p{margin:0;font-size:16.5px;line-height:1.5}
+.ldots{display:flex;gap:6px;margin:14px 0 4px;flex-wrap:wrap}
+.ldots button{width:14px;height:14px;min-height:0;padding:0;border-radius:99px;background:var(--bg);border:2px solid var(--dusk)}
+.ldots button.on{background:var(--rose);border-color:var(--rose)}
+.ldots button.done{background:var(--dusk)}
+#vsvg .dim{opacity:.18}
+#vsvg #zMod,#vsvg #zMaster,#vsvg #zLinks,#vsvg #zKeys{transition:opacity .4s}
+#vsvg .hi{filter:drop-shadow(0 0 10px rgba(0,71,175,.4))}
+.glo button{all:unset;cursor:pointer;display:block;border-radius:12px;padding:10px 12px;margin:-10px -12px}
+.glo button:hover,.glo button:focus-visible{background:var(--bg3);outline:2px solid var(--rose)}
+.glo i{display:block;font-style:normal;font-size:14px;color:var(--rose);margin-top:4px}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<!-- Google Analytics: replace G-XXXXXXXXXX (two places) with your Measurement ID -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
+</head>
+<body>
+<div class="hud">
+<div class="guide"><svg class="otto" id="otto" viewBox="0 0 80 80" aria-hidden="true"><g id="ottoart">
+<path d="M18 22 L14 6 L30 16 Z M62 22 L66 6 L50 16 Z" fill="#7d5435"/>
+<ellipse cx="40" cy="46" rx="28" ry="30" fill="#7d94b8"/>
+<ellipse cx="40" cy="56" rx="17" ry="18" fill="#f3dcc0"/>
+<path d="M30 52 q5 4 10 0 q5 4 10 0 M30 60 q5 4 10 0 q5 4 10 0" stroke="#d9bc98" stroke-width="2" fill="none"/>
+<g class="brow"><path d="M17 23 L35 27 M63 23 L45 27" stroke="#3b2716" stroke-width="3" stroke-linecap="round"/></g>
+<circle cx="29" cy="36" r="10" fill="#fff"/><circle cx="51" cy="36" r="10" fill="#fff"/>
+<g class="pup"><circle cx="30" cy="37" r="4.5" fill="#1a0f1f"/><circle cx="50" cy="37" r="4.5" fill="#1a0f1f"/><circle cx="31.5" cy="35.5" r="1.4" fill="#fff"/><circle cx="51.5" cy="35.5" r="1.4" fill="#fff"/></g>
+<circle cx="29" cy="36" r="11.5" fill="none" stroke="#0047AF" stroke-width="2.5"/><circle cx="51" cy="36" r="11.5" fill="none" stroke="#0047AF" stroke-width="2.5"/><path d="M40.5 35 h-1" stroke="#0047AF" stroke-width="2.5"/>
+<path class="beak" d="M36 46 L44 46 L40 53 Z" fill="#ffb347"/>
+<path d="M28 76 l4 -5 l4 5 M44 76 l4 -5 l4 5" stroke="#ffb347" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+</g></svg>
+<div class="bub" aria-live="polite"><b>Sally</b> <span id="say">Hoo! I'm Sally, your audit owl. Click a module on the ring and I'll tell you its secrets.</span></div></div>
+<div class="lv" id="lvname">SAP Intern<small id="lvnext">0 points, 100 more to reach Key User</small></div>
+<div class="bar" aria-hidden="true"><i id="xpbar"></i></div>
+<span class="pill" id="streak">Streak 0</span><button class="pill" id="reset" type="button" title="Clear your points and progress in this browser" style="border:0;cursor:pointer;color:inherit">Start over</button>
+
+</div>
+<header class="band">
+<div class="wrap">
+<h1>SAP module explainer</h1>
+<p class="lede">Learn SAP S/4HANA the fun way with Sally, your guide. Explore each module on the ring, watch the end-to-end processes as short animated stories, follow how the modules hand work to each other in the integration processes, and test yourself with the quiz and the process puzzle. Every right answer earns points, and points move you up the levels from SAP Intern to Solution Architect.</p>
+<nav class="scroll" aria-label="Sections"><a href="#map">Module map</a><a href="#viz">See it in action</a><a href="#integ">Integration processes</a><a href="#level-up">Play</a><a href="#terms">Key terms</a></nav>
+
+<div class="hero" id="map">
+<svg id="ring" viewBox="0 0 640 640" role="img" aria-label="Ring of SAP modules around the S/4HANA core, with lines showing integrations"></svg>
+<div class="panel" id="detail" aria-live="polite"></div>
+</div>
+</div>
+</header>
+
+<section class="band b2" id="viz">
+<div class="wrap">
+<h2>See it in action</h2>
+<p class="lede">Pick a module and Sally walks you through it, one idea at a time, pointing at each part of the picture as she talks. Pick a process to watch it as a short animated story.</p>
+<div class="pick"><span>Modules</span><div class="chips" id="vmods"></div></div>
+<div class="pick"><span>Processes</span><div class="chips" id="procs"></div></div>
+<div class="stage">
+<div id="pboard" hidden></div>
+<div class="scroll svgwrap"><svg id="vsvg" viewBox="0 0 1000 560" role="img" aria-label="Animated visual of the selected module or process"></svg></div>
+<div class="narr">
+<div class="presenter">
+<svg class="bigotto" id="bigotto" viewBox="0 0 80 80" aria-hidden="true"></svg>
+<div class="speech"><b id="ntitle"></b><p id="line" aria-live="polite"></p></div>
+</div>
+<div class="ldots" id="ldots"></div>
+<div class="pctl" id="pctl">
+<button id="prev">Back</button><button id="next" class="pri">Next</button><button id="play">Play all</button>
+<button id="voice" aria-pressed="false" hidden>Voice off</button>
+</div>
+<span class="pnote" id="pnote"></span>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="integ">
+<div class="wrap">
+<h2>Integration processes</h2>
+<p class="lede">Some processes cross several modules. Pick one and follow it step by step to see where each module hands over to the next, and what gets posted in finance.</p>
+<div id="igchips"></div>
+<div class="igcard">
+<div class="bhead" id="ighead"></div>
+<div class="scroll igrow" id="igrow"></div>
+<div class="igtalk" id="igtalk">
+<svg class="igbird" id="igbird" viewBox="0 0 80 80" aria-hidden="true"></svg>
+<div><b id="igstep"></b><p id="igsay" aria-live="polite"></p><p class="iglink" id="iglink"></p></div>
+</div>
+<div class="pctl"><button id="igprev">Back</button><button id="ignext" class="pri">Next</button><button id="igplay" aria-pressed="false">Play all</button></div>
+</div>
+</div>
+</section>
+
+<section class="band b2" id="level-up">
+<div class="wrap">
+<h2>Play and level up</h2>
+<p class="lede">Every right answer earns points. Answer in a row to build a streak, and a streak of 3 or more doubles your points.</p>
+<div class="games" id="games">
+<button data-g="quiz" aria-pressed="true">Module quiz</button>
+<button data-g="puzzle" aria-pressed="false">Process puzzle</button>
+</div>
+<div class="arena" id="arena"></div>
+</div>
+</section>
+
+<section class="band" id="terms">
+<div class="wrap">
+<h2>Terms you will hear everywhere</h2>
+<p class="lede">Tap any term and Sally explains it.</p>
+<div class="glo" id="glo"></div>
+</div>
+</section>
+
+<div id="toast" role="status"></div><canvas id="fx" aria-hidden="true"></canvas>
+<footer class="band b2"><div class="wrap">Transaction codes shown are classic SAP GUI codes that still work in S/4HANA; most also have Fiori app equivalents. Module scope follows SAP S/4HANA on-premise and private cloud. This page is a study aid, not official SAP documentation.</div></footer>
+
+<script>
+{
+const M=[
+{id:"FI",name:"Financial Accounting",short:"Finance",
+what:"Records every transaction that has a financial effect and produces the legal books: balance sheet, profit and loss, tax reporting. In S/4HANA all postings land in one table, the Universal Journal (ACDOCA), shared with Controlling.",
+parts:["General Ledger (FI-GL)","Accounts Payable (FI-AP)","Accounts Receivable (FI-AR)","Asset Accounting (FI-AA)","Bank Accounting and cash (FI-BL)"],
+master:["G/L account","Business Partner (customer and supplier roles)","Asset master","House bank"],
+tc:[["FS00","Create or change a G/L account"],["FB50","Post a G/L journal entry"],["FB60","Enter a supplier invoice without a PO"],["FB70","Enter a customer invoice"],["F-28","Post an incoming payment"],["F110","Automatic payment run"],["AFAB","Run depreciation"]],
+who:"Accountants, AP and AR clerks, controllers at month end",
+qs:["What is the Universal Journal and why does it matter?","Walk me through the month-end close in FI","How does the automatic payment run F110 work?"]},
+{id:"CO",name:"Controlling",short:"Controlling",
+what:"Internal management accounting. Where FI asks what the company owes and owns, CO asks where money was spent and which products, customers and departments are profitable. Costs are collected on objects, then allocated and settled.",
+parts:["Cost Center Accounting","Internal Orders","Product Cost Controlling","Profitability Analysis (CO-PA)","Profit Center Accounting"],
+master:["Cost center","Cost element (a G/L account in S/4HANA)","Internal order","Profit center","Activity type"],
+tc:[["KS01","Create a cost center"],["KO01","Create an internal order"],["CK11N","Create a product cost estimate"],["KSU5","Run an assessment cycle"],["KO88","Settle an internal order"],["KE30","Run a profitability report"]],
+who:"Controllers, cost accountants, finance business partners",
+qs:["What is the difference between FI and CO?","How do assessment and distribution differ?","How does margin analysis work in S/4HANA?"]},
+{id:"SD",name:"Sales and Distribution",short:"Sales",
+what:"Runs the customer side: quotations, sales orders, pricing, availability checks, shipping and billing. A billing document automatically creates the receivable in FI and the revenue in CO-PA.",
+parts:["Sales (inquiry, quotation, order)","Pricing and conditions","Shipping and delivery","Billing","Credit management"],
+master:["Business Partner as customer","Material (sales views)","Condition records (prices, discounts)","Customer-material info record"],
+tc:[["VA21","Create a quotation"],["VA01","Create a sales order"],["VK11","Create a pricing condition record"],["VA02","Change a sales order"],["VF01","Create a billing document"],["VA05","List sales orders"]],
+who:"Sales order clerks, customer service, shipping and billing teams",
+qs:["How does the SD pricing procedure decide a price?","What happens when I post goods issue on a delivery?","What is the copy control between order, delivery and billing?"]},
+{id:"MM",name:"Materials Management",short:"Materials",
+what:"Buying and stock. MM covers purchase requisitions, purchase orders, goods receipts, invoice verification and inventory. Every goods movement updates stock and, if it has value, posts to FI immediately.",
+parts:["Purchasing","Inventory management","Invoice verification","Material requirements (consumption based)","Valuation"],
+master:["Material master","Business Partner as supplier","Purchasing info record","Source list","Contracts and scheduling agreements"],
+tc:[["MM01","Create a material"],["ME51N","Create a purchase requisition"],["ME21N","Create a purchase order"],["MIGO","Goods receipt and other movements"],["MIRO","Enter a supplier invoice against a PO"],["MMBE","Stock overview"]],
+who:"Buyers, warehouse clerks, AP clerks doing three-way match",
+qs:["What is three-way match in MIGO and MIRO?","What is a movement type, for example 101?","Standard price versus moving average price?"]},
+{id:"PP",name:"Production Planning",short:"Production",
+what:"Plans and executes manufacturing. MRP compares demand with stock and creates planned orders and purchase requisitions; planned orders become production orders that consume components and deliver finished goods.",
+parts:["Demand management","Material Requirements Planning (MRP Live)","Capacity planning","Discrete, process and repetitive manufacturing","Shop floor confirmation"],
+master:["Bill of materials","Routing or master recipe","Work center","Production version"],
+tc:[["CS01","Create a bill of materials"],["CA01","Create a routing"],["MD61","Create planned independent requirements"],["MD01N","Run MRP Live"],["MD04","Stock and requirements list"],["CO01","Create a production order"],["CO11N","Confirm production"]],
+who:"Production planners, MRP controllers, shop floor supervisors",
+qs:["How does MRP decide what to buy and what to make?","What is the difference between a planned order and a production order?","How do BOM and routing work together?"]},
+{id:"QM",name:"Quality Management",short:"Quality",
+what:"Builds inspections into logistics. Goods receipts, production and deliveries can trigger inspection lots; results are recorded and a usage decision releases or blocks the stock.",
+parts:["Quality planning","Quality inspection","Quality certificates","Quality notifications"],
+master:["Inspection plan","Master inspection characteristic","Inspection method","Sampling procedure"],
+tc:[["QP01","Create an inspection plan"],["QA32","Work list of inspection lots"],["QE51N","Record results"],["QA11","Make a usage decision"],["QM01","Create a quality notification"]],
+who:"Quality inspectors and quality engineers",
+qs:["How does a goods receipt create an inspection lot?","What does a usage decision do to stock?","How are supplier complaints handled in QM?"]},
+{id:"PM",name:"Plant Maintenance",short:"Maintenance",
+what:"Keeps equipment running. Problems are reported as notifications, work is planned and done through maintenance orders, and preventive plans schedule routine jobs. Costs settle to cost centers in CO. Also called Enterprise Asset Management (EAM).",
+parts:["Technical objects","Corrective maintenance","Preventive maintenance","Work order processing"],
+master:["Functional location","Equipment","Task list","Maintenance plan"],
+tc:[["IL01","Create a functional location"],["IE01","Create equipment"],["IW21","Create a notification"],["IW31","Create a maintenance order"],["IP10","Schedule a maintenance plan"]],
+who:"Maintenance planners and technicians",
+qs:["What is the difference between a notification and an order?","How does preventive maintenance scheduling work?","How do spare parts flow from MM into a PM order?"]},
+{id:"EWM",name:"Extended Warehouse Management",short:"Warehouse",
+what:"Runs the inside of a warehouse down to the bin: putaway, picking, packing, waves and RF scanners. It replaces classic WM, which is not the go-forward solution in S/4HANA.",
+parts:["Inbound processing","Outbound processing (waves, picking, packing)","Internal moves and replenishment","Physical inventory","RF framework"],
+master:["Storage bin","Storage type","Product (warehouse views)","Packaging specification"],
+tc:[["/SCWM/MON","Warehouse monitor"],["/SCWM/PRDI","Inbound delivery processing"],["/SCWM/PRDO","Outbound delivery processing"],["/SCWM/RFUI","RF scanner screen"]],
+who:"Warehouse supervisors and operators",
+qs:["How does EWM differ from Inventory Management in MM?","What is a warehouse task versus a warehouse order?","What is embedded versus decentralized EWM?"]},
+{id:"PS",name:"Project System",short:"Projects",
+what:"Plans, budgets and tracks projects such as capital builds, R&D or customer projects. Costs and revenues gather on WBS elements and networks, then settle to assets, cost centers or profitability.",
+parts:["Work Breakdown Structure (WBS)","Networks and activities","Budgeting","Project progress and results analysis","Settlement"],
+master:["Project definition","WBS element","Network","Standard project template"],
+tc:[["CJ20N","Project Builder"],["CJ30","Maintain the original budget"],["CN41N","Project structure overview"],["CJI3","Actual cost line items"],["CJ88","Settle a project"]],
+who:"Project managers and project controllers",
+qs:["What is the difference between a WBS element and a network?","How does settlement of a capital project to an asset work?","How does availability control block over-spending?"]},
+{id:"LE",name:"Logistics Execution",short:"Shipping",
+what:"Moves goods physically: outbound deliveries to customers, inbound deliveries from suppliers, picking, goods issue and transportation planning with shipments and freight costs. In S/4HANA, SAP TM is the strategic tool for advanced transportation, while basic shipping stays in LE.",
+parts:["Shipping (outbound deliveries)","Inbound deliveries","Transportation (shipments)","Shipment cost processing","Goods issue and goods receipt"],
+master:["Shipping point","Route","Loading group","Transportation planning point"],
+tc:[["VL01N","Create an outbound delivery"],["VL02N","Change a delivery and post goods issue"],["VL06O","Outbound delivery monitor"],["VL31N","Create an inbound delivery"],["VT01N","Create a shipment"],["VI01","Create a shipment cost document"]],
+who:"Shipping clerks, transport planners, dispatchers",
+qs:["How does LE determine the shipping point and route?","What happens when goods issue is posted on a delivery?","When should a company use SAP TM instead of LE transportation?"]},
+{id:"HCM",name:"Human Capital Management",short:"People",
+what:"Employee data, organisation structure, time and payroll. Many companies now run the people processes in SAP SuccessFactors and keep payroll and org data integrated with S/4HANA.",
+parts:["Organizational Management","Personnel Administration","Time Management","Payroll","Talent (mostly in SuccessFactors)"],
+master:["Personnel number and infotypes","Organizational unit, position, job","Wage types","Work schedule rules"],
+tc:[["PA30","Maintain employee data"],["PA40","Run a personnel action such as hire"],["PPOME","Change the org structure"],["PT60","Time evaluation"],["PC00_M99_CIPE","Post payroll results to accounting"]],
+who:"HR administrators, payroll and time specialists",
+qs:["What is an infotype?","How do payroll results reach the general ledger?","How does SuccessFactors fit with S/4HANA?"]}
+];
+const E={
+"FI-CO":"Both write to the Universal Journal, so every cost line in CO is also a G/L line in FI. No reconciliation needed.",
+"FI-SD":"Billing posts the customer receivable and revenue to FI automatically.",
+"FI-MM":"Goods receipts post inventory and GR/IR; invoice verification posts the supplier payable.",
+"FI-HCM":"Payroll results post salaries, taxes and liabilities to the general ledger.",
+"FI-PS":"Capital projects settle to assets under construction and final assets in Asset Accounting.",
+"CO-SD":"Revenue and cost of sales flow into margin analysis (CO-PA) by customer and product.",
+"CO-PP":"Production orders collect actual costs and settle variances to CO and FI.",
+"CO-PS":"WBS elements are cost collectors and carry budgets that CO monitors.",
+"CO-PM":"Maintenance orders collect labour and parts costs and settle to the equipment's cost center.",
+"CO-HCM":"Employees are assigned to cost centers, so payroll costs land on the right department.",
+"MM-SD":"Sales orders check stock availability and deliveries reduce MM inventory.",
+"MM-PP":"MRP creates purchase requisitions in MM and production consumes and receives stock.",
+"MM-QM":"A goods receipt can trigger an inspection lot and the stock waits in quality inspection.",
+"MM-EWM":"MM keeps stock by plant and storage location; EWM manages it bin by bin underneath.",
+"MM-PM":"Spare parts are reserved or bought through MM for maintenance orders.",
+"MM-PS":"Project materials are reserved or purchased against WBS elements and networks.",
+"SD-EWM":"Outbound deliveries from SD are picked, packed and goods-issued in EWM.",
+"LE-SD":"Sales orders become outbound deliveries; shipping point and route come from the order.",
+"LE-MM":"Goods issue and goods receipt on deliveries update MM stock.",
+"LE-EWM":"Deliveries are handed to EWM for picking, packing and loading.",
+"FI-LE":"Shipment cost documents settle freight charges to accounting.",
+"PP-QM":"In-process and final inspections are tied to production operations.",
+"PP-EWM":"EWM stages components to the production line and receives finished goods.",
+"PS-SD":"Customer projects link sales orders to WBS elements for billing and revenue recognition."
+};
+const PH=["#2f6db5","#3a9a4a","#e07b1a","#7a4fa3"];
+const E2E=[
+{id:"p2p",name:"Procure to pay",mod:"MM",sub:"From requirement to payment",legend:["Planning and procurement","Goods movement","Invoice and accounting","Payment"],
+s:[
+{t:"Identify requirement",m:"MM,PP",p:0,i:"clip",b:["Need raised by a department or by MRP","Material, quantity and date defined"],tc:"MD04",tl:"Requirements list",o:"Every purchase starts with someone saying: we need this. Sometimes that someone is MRP."},
+{t:"Create purchase requisition",m:"MM",p:0,i:"cart",b:["PR holds material, quantity, plant and date","Sent for release if approval is needed"],tc:"ME51N",tl:"Create PR",o:"A requisition is an internal wish list. Nobody outside the company sees it yet."},
+{t:"Create purchase order",m:"MM",p:0,i:"docpen",b:["PR converted into a PO with supplier and price","PO output sent to the supplier"],tc:"ME21N",tl:"Create PO",o:"Now it's official. The PO is a legal promise to buy."},
+{t:"Order acknowledgement",m:"MM",p:0,i:"mail",b:["Supplier confirms quantity and date","Confirmation recorded on the PO"],tc:"ME22N",tl:"Change PO",o:"The supplier says: got it, arriving Tuesday. I love a punctual supplier."},
+{t:"Goods receipt",m:"MM,QM,FI",p:1,i:"dolly",b:["Goods received at the plant, movement type 101","Stock goes up: debit inventory, credit GR/IR"],tc:"MIGO",tl:"Goods receipt",o:"Boxes arrive! Movement type 101, my lucky number. FI hears about it instantly."},
+{t:"Invoice receipt",m:"MM",p:2,i:"inv",b:["Supplier sends the invoice","Invoice entered with reference to the PO"],tc:"MIRO",tl:"Enter invoice",o:"The bill arrives. Naturally, it always arrives faster than the goods."},
+{t:"Invoice verification",m:"MM,FI",p:2,i:"magdoc",b:["Three-way match of PO, receipt and invoice","Price and quantity variances block payment"],tc:"MRBR",tl:"Release blocked",o:"The three-way match. If PO, receipt and invoice agree, everyone's happy. If not, it's blocked."},
+{t:"Invoice posting",m:"FI",p:2,i:"doccheck",b:["Supplier open item created","Debit GR/IR, credit supplier payable"],tc:"FBL1N",tl:"Supplier items",o:"The GR/IR account clears itself out. Very satisfying for an audit owl."},
+{t:"Payment to supplier",m:"FI",p:3,i:"bank",b:["Payment run selects due invoices","Debit payable, credit bank; item cleared"],tc:"F110",tl:"Payment run",o:"Supplier paid on time. Good karma for the next negotiation."}],
+master:[["Material master","MM01","box"],["Business Partner (supplier)","BP","people"],["Purchasing info record","ME11","doc"],["Source list","ME01","list"],["Quota arrangement","MEQ1","pie"]],
+key:{title:"Three-way match",items:[["Purchase order","docpen"],["Goods receipt","truck"],["Supplier invoice","inv"]],res:"Invoice cleared"},
+flow:[["Plan",0],["Source",0],["Receive",1],["Settle",2],["Pay",3]],
+tx:[["Purchase requisition",[["ME51N","Create PR"],["ME52N","Change PR"],["ME53N","Display PR"]]],["Purchase order",[["ME21N","Create PO"],["ME22N","Change PO"],["ME23N","Display PO"]]],["Goods receipt",[["MIGO","Goods receipt (101)"],["MB51","Material document list"]]],["Invoice processing",[["MIRO","Enter invoice"],["MRBR","Release blocked invoices"],["MIR4","Display invoice"]]],["Information",[["ME2N","POs by number"],["ME2M","POs by material"],["MMBE","Stock overview"]]],["Payment",[["F110","Payment run"],["FBL1N","Supplier line items"]]]]},
+{id:"o2c",name:"Order to cash",mod:"SD",sub:"From customer inquiry to cash in the bank",legend:["Sales","Logistics","Billing and accounting","Cash"],
+s:[
+{t:"Inquiry and quotation",m:"SD",p:0,i:"quote",b:["Customer asks for price and availability","Quotation with prices and validity date"],tc:"VA21",tl:"Create quotation",o:"A quote is like a wink. Not a commitment, but promising."},
+{t:"Sales order",m:"SD,MM",p:0,i:"cart",b:["Order with items, prices and delivery date","Availability and credit checks run"],tc:"VA01",tl:"Create order",o:"The customer said yes! Pricing, availability and credit are all checked in seconds."},
+{t:"Outbound delivery",m:"LE",p:1,i:"box",b:["Delivery created from the sales order","Shipping point and route determined"],tc:"VL01N",tl:"Create delivery",o:"Now logistics takes over. The order becomes a delivery."},
+{t:"Picking and packing",m:"LE,EWM",p:1,i:"dolly",b:["Items picked from the warehouse and packed","Picked quantities confirmed"],tc:"VL02N",tl:"Change delivery",o:"Shelves to boxes. EWM knows the fastest route through the warehouse."},
+{t:"Post goods issue",m:"LE,FI",p:1,i:"truck",b:["Stock reduced, movement type 601","Debit cost of goods sold, credit inventory"],tc:"VL06G",tl:"Goods issue list",o:"The truck leaves, and FI books the cost instantly. Vroom. Well, flap flap."},
+{t:"Billing",m:"SD,FI,CO",p:2,i:"inv",b:["Invoice created from the delivery","Debit receivable, credit revenue; margin to CO-PA"],tc:"VF01",tl:"Create billing",o:"My favourite moment. Revenue! I may need to sit down."},
+{t:"Accounts receivable",m:"FI",p:2,i:"magdoc",b:["Customer open item is tracked","Dunning reminds late payers"],tc:"FBL5N",tl:"Customer items",o:"We politely wait. And if they forget, dunning politely reminds them."},
+{t:"Incoming payment",m:"FI",p:3,i:"bank",b:["Customer pays by transfer","Debit bank, credit receivable; item cleared"],tc:"F-28",tl:"Incoming payment",o:"Cash in the bank, open item cleared. That's a closed loop."}],
+master:[["Business Partner (customer)","BP","people"],["Material master","MM01","box"],["Pricing conditions","VK11","doc"],["Customer-material info","VD51","list"],["Credit limit","UKM_BP","pie"]],
+key:{title:"Document flow",items:[["Sales order","cart"],["Delivery","truck"],["Billing document","inv"]],res:"Revenue posted"},
+flow:[["Quote",0],["Order",0],["Ship",1],["Bill",2],["Collect",3]],
+tx:[["Sales",[["VA21","Create quotation"],["VA01","Create order"],["VA02","Change order"],["VA03","Display order"]]],["Shipping",[["VL01N","Create delivery"],["VL02N","Change delivery"],["VL06O","Delivery monitor"]]],["Billing",[["VF01","Create billing"],["VF04","Billing due list"],["VF03","Display billing"]]],["Receivables",[["FBL5N","Customer line items"],["F-28","Incoming payment"],["F150","Dunning run"]]],["Information",[["VA05","List sales orders"],["VF05","List billing documents"]]],["Credit",[["UKM_BP","Credit master data"]]]]},
+{id:"p2p2",name:"Plan to produce",mod:"PP",sub:"From forecast to finished goods",legend:["Planning","Production","Costing"],
+s:[
+{t:"Demand planning",m:"PP,SD",p:0,i:"chart",b:["Forecast entered as planned requirements","Sales orders add real demand"],tc:"MD61",tl:"Planned reqmts",o:"Forecasts! Like weather reports, but for widgets."},
+{t:"MRP run",m:"PP,MM",p:0,i:"gear",b:["Demand netted against stock and receipts","Planned orders and PRs proposed"],tc:"MD01N",tl:"MRP Live",o:"MRP reads the future and writes a shopping list. Spooky."},
+{t:"Review results",m:"PP",p:0,i:"magdoc",b:["Planner checks shortages and exceptions","Reschedule messages handled"],tc:"MD04",tl:"Requirements list",o:"The planner's crystal ball. Red means trouble, green means coffee break."},
+{t:"Production order",m:"PP,CO",p:1,i:"docpen",b:["Planned order converted to a production order","Standard cost becomes the target"],tc:"CO01",tl:"Create order",o:"The factory has its marching orders. Left, right, left."},
+{t:"Material staging",m:"PP,MM,EWM",p:1,i:"box",b:["Components issued, movement type 261","Debit work in process, credit raw materials"],tc:"MIGO",tl:"Goods issue (261)",o:"Parts go in. Watch the value move from the shelf to the shop floor."},
+{t:"Confirmation",m:"PP",p:1,i:"clip",b:["Operations confirmed with yield and time","Activity costs posted to the order"],tc:"CO11N",tl:"Confirm",o:"The shop floor reports back: done, and here's how long it took."},
+{t:"Finished goods receipt",m:"PP,QM,MM",p:1,i:"dolly",b:["Finished goods into stock, movement type 101","Debit finished goods, credit work in process"],tc:"MIGO",tl:"Goods receipt (101)",o:"A shiny finished product! QM gets the first look."},
+{t:"Order settlement",m:"CO,FI",p:2,i:"calc",b:["Variance of actual versus standard calculated","Variances settled to the P&L"],tc:"KO88",tl:"Settle order",o:"Did it cost what we planned? Settlement always tells the truth."}],
+master:[["Material master","MM01","box"],["Bill of materials","CS01","list"],["Routing","CA01","clip"],["Work center","CR01","factory"],["Production version","C223","doc"]],
+key:{title:"Order costing",items:[["Materials","box"],["Labour and machines","gear"],["Overheads","pie"]],res:"Actual vs standard"},
+flow:[["Forecast",0],["Plan",0],["Make",1],["Receive",1],["Settle",2]],
+tx:[["Planning",[["MD61","Planned requirements"],["MD01N","MRP Live"],["MD04","Requirements list"]]],["Orders",[["CO01","Create order"],["CO02","Change order"],["CO03","Display order"]]],["Execution",[["CO11N","Confirmation"],["MIGO","Goods issue and receipt"]]],["Master data",[["CS01","Create BOM"],["CA01","Create routing"],["CR01","Create work center"]]],["Costing",[["CK11N","Cost estimate"],["KKBC_ORD","Analyze order"],["KO88","Settle order"]]]]},
+{id:"r2r",name:"Record to report",mod:"FI",sub:"From daily postings to financial statements",legend:["Recording","Allocating","Closing","Reporting"],
+s:[
+{t:"Daily postings",m:"FI,SD,MM,HCM",p:0,i:"book",b:["Every module posts to the Universal Journal","Manual journal entries for the rest"],tc:"FB50",tl:"G/L entry",o:"All roads lead to the Universal Journal. One table to rule them all."},
+{t:"Accruals",m:"FI",p:0,i:"cal",b:["Costs and revenues matched to the period","Reversed automatically next period"],tc:"FBS1",tl:"Accrual entry",o:"Accruals put money in the right month. Timing is everything."},
+{t:"Depreciation",m:"FI",p:0,i:"bldg",b:["Asset values reduced each period","Debit depreciation, credit accumulated depreciation"],tc:"AFAB",tl:"Depreciation run",o:"Assets get a little older every month. Don't we all."},
+{t:"Allocations",m:"CO",p:1,i:"pie",b:["Overheads assessed to cost centers","Shared costs follow their drivers"],tc:"KSU5",tl:"Assessment",o:"Shared costs find a home. Even the canteen bill."},
+{t:"Settlements",m:"CO,PS,PM",p:1,i:"calc",b:["Orders and projects settle to receivers","Costs reach cost centers, assets or P&L"],tc:"KO8G",tl:"Collective settle",o:"Every cost collector empties its pockets. Tidy!"},
+{t:"Period close",m:"FI,CO",p:2,i:"lock",b:["Posting periods closed","Revaluation and reconciliations done"],tc:"OB52",tl:"Posting periods",o:"Lock the doors, the month is done. No sneaky late postings."},
+{t:"Financial statements",m:"FI,CO",p:3,i:"chart",b:["Balance sheet and P&L produced","Management reports reviewed"],tc:"F.01",tl:"Fin. statements",o:"Books closed. Time for my favourite snack: a reconciled balance."}],
+master:[["G/L account","FS00","book"],["Cost center","KS01","pie"],["Profit center","KE51","chart"],["Asset master","AS01","bldg"],["Activity type","KL01","gear"]],
+key:{title:"Universal Journal",items:[["Finance","book"],["Controlling","pie"],["Assets","bldg"]],res:"One table: ACDOCA"},
+flow:[["Record",0],["Adjust",0],["Allocate",1],["Close",2],["Report",3]],
+tx:[["Postings",[["FB50","G/L journal entry"],["FBS1","Accrual entry"],["FB08","Reverse document"]]],["Assets",[["AS01","Create asset"],["AFAB","Depreciation run"],["AW01N","Asset explorer"]]],["Controlling",[["KSU5","Assessment"],["KSV5","Distribution"],["KO8G","Collective settlement"]]],["Closing",[["OB52","Open and close periods"],["FAGL_FCV","FX revaluation"]]],["Reporting",[["F.01","Financial statements"],["FAGLB03","G/L balances"]]]]},
+{id:"maint",name:"Request to repair",mod:"PM",sub:"From breakdown to settled costs",legend:["Report and plan","Execute","Complete","Settle"],
+s:[
+{t:"Notification",m:"PM",p:0,i:"bell",b:["Breakdown reported against equipment","Priority and damage codes recorded"],tc:"IW21",tl:"Create notif.",o:"Something went clunk. Report it!"},
+{t:"Maintenance order",m:"PM,CO",p:0,i:"docpen",b:["Order created from the notification","Operations and cost estimate planned"],tc:"IW31",tl:"Create order",o:"The plan: who fixes what, with which wrench."},
+{t:"Spare parts",m:"PM,MM",p:1,i:"box",b:["Spare parts reserved or purchased","Parts issued to the order, movement 261"],tc:"MIGO",tl:"Goods issue",o:"Spare parts out of the store, straight onto the order."},
+{t:"Execution",m:"PM,HCM",p:1,i:"wrench",b:["Technician carries out the work","Time confirmed; labour costs posted"],tc:"IW41",tl:"Confirm",o:"Wrench time. Hours confirmed, costs land on the order."},
+{t:"Technical completion",m:"PM",p:2,i:"doccheck",b:["Order closed technically","Equipment history updated"],tc:"IW32",tl:"Complete order",o:"Machine purring again. Its history is updated, like a medical file."},
+{t:"Settlement",m:"CO,FI",p:3,i:"calc",b:["Order costs settled","Sent to the cost center or asset"],tc:"KO88",tl:"Settle order",o:"And the bill goes to its rightful owner. Hoo-hoo."}],
+master:[["Functional location","IL01","bldg"],["Equipment","IE01","gear"],["Task list","IA05","list"],["Maintenance plan","IP41","cal"],["Equipment BOM","IB01","box"]],
+key:{title:"Maintenance costs",items:[["Spare parts","box"],["Labour","people"],["Services","wrench"]],res:"Settled to cost center"},
+flow:[["Report",0],["Plan",0],["Execute",1],["Complete",2],["Settle",3]],
+tx:[["Notifications",[["IW21","Create"],["IW22","Change"],["IW23","Display"]]],["Orders",[["IW31","Create"],["IW32","Change"],["IW33","Display"]]],["Execution",[["MIGO","Issue parts"],["IW41","Confirm time"]]],["Preventive",[["IP41","Create plan"],["IP10","Schedule plan"],["IP30","Deadline monitoring"]]],["Reports",[["IW38","Change orders list"],["IW39","Display orders list"]]]]}
+];
+const P=E2E.map(p=>({id:p.id,name:p.name,steps:p.s.map(x=>[x.t,x.m,x.b.join(". ")+"."])}));
+const G=[
+["S/4HANA","SAP's current ERP suite, running only on the HANA in-memory database. Successor to SAP ECC, whose mainstream maintenance ends in 2027."],
+["Universal Journal","Table ACDOCA, the single source for finance and controlling line items in S/4HANA."],
+["Business Partner","One master record for customers and suppliers in S/4HANA, replacing separate customer and vendor masters."],
+["Organizational structure","Company code, plant, storage location, sales organization and purchasing organization: the frame every transaction sits in."],
+["Transaction code","A shortcut such as VA01 that opens a screen in SAP GUI. Fiori apps are the browser-based equivalents."],
+["Document flow","The chain linking documents, such as order to delivery to invoice, so you can trace any process end to end."],
+["Movement type","A three-digit code on every stock movement (101 receipt, 261 issue to production, 601 goods issue for delivery) that decides the stock and accounting effect."],
+["Customizing (SPRO)","The configuration of SAP to fit a company, done in the Implementation Guide by consultants."]
+];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ICON={
+FI:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v4c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 10v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4M5 14v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4"/>',
+CO:'<path d="M11 4a8.5 8.5 0 1 0 9 9h-9z"/><path d="M14 2.5a7.5 7.5 0 0 1 7.5 7.5H14z"/>',
+SD:'<path d="M1.5 3h3l2.6 12h11.2l2.2-8H5.8"/><circle cx="9" cy="19.5" r="1.7"/><circle cx="17" cy="19.5" r="1.7"/>',
+MM:'<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9M7.5 5.2l9 4.6"/>',
+PP:'<path d="M2 21V11l6 3.5V11l6 3.5V4h5v17zM1 21h22M6 18h2M11 18h2"/>',
+QM:'<circle cx="10" cy="10" r="7"/><path d="M15 15l6.5 6.5M7 10l2.2 2.2L13.5 8"/>',
+PM:'<path d="M14.5 3.3a5 5 0 0 0-5.9 6.6L3 15.5 5.5 18l5.6-5.6a5 5 0 0 0 6.6-5.9l-3 3-2.5-.6-.6-2.5z"/>',
+EWM:'<path d="M2 21V9l10-6 10 6v12"/><path d="M6 21v-9h12v9M6 15h12M6 18h12"/>',
+PS:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M6 13h6M9 17h9"/>',
+HCM:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14c3 0 5 1.9 5 5"/>',
+LE:'<path d="M1 5h13v11H1zM14 8.5h4.5L22 12v4h-8"/><circle cx="5.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/>'};
+const ic=(id,x,y,sz,col)=>`<g transform="translate(${x-sz/2},${y-sz/2}) scale(${sz/24})" fill="none" stroke="${col||"#0b1f44"}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICON[id]||""}</g>`;
+const icS=(id,sz,col)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true" style="vertical-align:-0.2em">${ic(id,12,12,24,col)}</svg>`;
+const byId=Object.fromEntries(M.map(m=>[m.id,m]));
+const rel=id=>Object.keys(E).filter(k=>k.split("-").includes(id)).map(k=>[k.split("-").find(x=>x!==id),E[k]]);
+let sel="FI",proc=P[0],step=-1;
+try{const s=localStorage.getItem("sapx-sel");if(byId[s])sel=s}catch(e){}
+
+/* ring */
+const C=320,R=232,pos={};
+M.forEach((m,i)=>{const a=-Math.PI/2+i*2*Math.PI/M.length;pos[m.id]=[C+R*Math.cos(a),C+R*Math.sin(a)]});
+const svg=$("#ring");
+svg.innerHTML=Object.keys(E).map(k=>{const[a,b]=k.split("-"),[x1,y1]=pos[a],[x2,y2]=pos[b];
+ return`<path class="edge" data-k="${k}" d="M${x1},${y1} Q${C},${C} ${x2},${y2}"/>`}).join("")+
+ `<g class="core"><circle cx="${C}" cy="${C}" r="74"/><text x="${C}" y="${C+8}" style="font:600 24px 'Inter Tight',sans-serif">S/4HANA</text></g>`+
+ M.map(m=>{const[x,y]=pos[m.id];return`<g class="node" data-id="${m.id}" tabindex="0" role="button" aria-label="${m.id}, ${m.name}"><circle cx="${x}" cy="${y}" r="44"/>${ic(m.id,x,y-16,28,"#0047AF")}<text class="code" x="${x}" y="${y+12}">${m.id}</text><text class="nm" x="${x}" y="${y+28}"${m.short.length>9?' style="font-size:10.5px"':""}>${m.short}</text></g>`}).join("");
+svg.querySelectorAll(".node").forEach(n=>{n.addEventListener("click",()=>pick(n.dataset.id,true));n.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(n.dataset.id,true)}})});
+
+function paintRing(){
+ const stepMods=step>=0?proc.steps[step][1].split(","):[];
+ const r=rel(sel).map(x=>x[0]);
+ svg.querySelectorAll(".node").forEach(n=>{const id=n.dataset.id;n.classList.toggle("on",!stepMods.length&&id===sel);n.classList.toggle("rel",!stepMods.length&&r.includes(id));n.classList.toggle("step",stepMods.includes(id))});
+ svg.querySelectorAll(".edge").forEach(e=>{const[a,b]=e.dataset.k.split("-");e.classList.toggle("on",stepMods.length?(stepMods.includes(a)&&stepMods.includes(b)):(a===sel||b===sel))});
+}
+function detail(){
+ const m=byId[sel];
+ $("#detail").innerHTML=`<span class="tag">${icS(m.id,18,"#fff")} ${m.id}</span><h3>${m.name}</h3><p>${m.what}</p>
+ <h4>Main components</h4><ul>${m.parts.map(p=>`<li>${p}</li>`).join("")}</ul>
+ <h4>Key master data</h4><p>${m.master.join(", ")}</p>
+ <h4>Everyday transactions</h4><div class="tc">${m.tc.map(([c,d])=>`<code>${c}</code><span>${d}</span>`).join("")}</div>
+ <h4>Who uses it</h4><p>${m.who}</p>
+ <h4>Connects to</h4>${rel(sel).map(([o,t])=>`<button class="rel-item" data-go="${o}"><b>${o}</b> ${t}</button>`).join("")}
+`;
+ $("#detail").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>pick(b.dataset.go));
+}
+function pick(id,go){sel=id;step=-1;discover(id);try{localStorage.setItem("sapx-sel",id)}catch(e){}detail();paintRing();drawModule();if(go)$("#viz").scrollIntoView({behavior:RM()?"auto":"smooth"})}
+
+/* glossary */
+
+/* ---------- game layer ---------- */
+const LVL=[[0,"SAP Intern"],[100,"Key User"],[250,"Power User"],[500,"Junior Consultant"],[900,"Senior Consultant"],[1400,"Solution Architect"]];
+const BADGES=[
+["explorer","Explorer","Discover all 11 modules on the map","M6 30 L18 6 L30 30 Z"],
+["first","First blood","Get your first answer right","M18 4 A14 14 0 1 0 18.01 4 Z"],
+["fire","On fire","Reach a streak of 5","M18 4 C26 14 30 20 24 30 C20 34 12 34 10 28 C8 22 14 18 18 4 Z"],
+["perfect","Perfect 10","Score 10 out of 10 in the module quiz","M6 6 H30 V30 H6 Z"],
+["process","Process pro","Solve all 5 process puzzles","M4 18 H12 M14 18 H22 M24 18 H32 M8 12 V24 M18 12 V24 M28 12 V24"]];
+let st={xp:0,streak:0,best:0,seen:[],badges:[],puz:[],asked:0};
+try{const s=JSON.parse(localStorage.getItem("sapx-game")||"null");if(s&&typeof s.xp==="number")st={...st,...s}}catch(e){}
+const save=()=>{try{localStorage.setItem("sapx-game",JSON.stringify(st))}catch(e){}};
+const lvOf=x=>{let i=0;LVL.forEach((l,j)=>{if(x>=l[0])i=j});return i};
+function hud(){
+ const i=lvOf(st.xp),cur=LVL[i],nx=LVL[i+1];
+ $("#lvname").firstChild.textContent=cur[1];
+ $("#lvnext").textContent=nx?`${st.xp} points, ${nx[0]-st.xp} more to reach ${nx[1]}`:`${st.xp} points, top level reached`;
+ $("#xpbar").style.width=(nx?Math.round(100*(st.xp-cur[0])/(nx[0]-cur[0])):100)+"%";
+ $("#streak").textContent="Streak "+st.streak;$("#streak").classList.toggle("hot",st.streak>=3);
+}
+const OTTO={
+ FI:"FI! My favourite. Every cent lands in the Universal Journal, and I check them all. Twice.",
+ CO:"CO is where we find out which department ate all the biscuits. Cost centers never lie.",
+ SD:"SD: from quote to invoice. Fun fact, a billing document makes FI happy instantly.",
+ MM:"MM buys things and counts things. Movement type 101 is my lucky number.",
+ PP:"PP turns a bill of materials into real stuff. MRP is basically a very organised fortune teller.",
+ QM:"QM! Nothing leaves the building until the usage decision says so. I respect that.",
+ PM:"PM keeps the machines purring. Notification first, order second, wrench third.",
+ EWM:"EWM knows every bin by name. I can't even find my reading glasses. Oh wait, they're on my face.",
+ PS:"PS: projects, budgets, WBS elements. Availability control stops overspending. Hoo, discipline!",
+ LE:"LE is my favourite road trip. Trucks, routes, shipping points. Vroom! Well, flap flap.",
+ HCM:"HCM is about people. Infotypes everywhere, and payroll posts straight to FI."};
+const LINES={
+ right:["Hoo-ray! Correct.","Balanced to the cent!","That's posted, no errors.","You're making the auditors smile.","Wise answer. Owl-approved."],
+ streak:["Streak on! Double points, my feathers are tingling.","Three in a row, you're on fire. Not literally, I hope."],
+ wrong:["Hoo, close! Even I mix those up before coffee.","Not quite. Let's call that a reversal posting.","Oops. Don't worry, nothing hit production."],
+ quiz:"Ten questions. No pressure. Well, a little pressure. Owls love a test.",
+ puzzle:"Processes are like recipes. Put the steps in order and nothing burns."};
+const otto=$("#otto");let mt;
+function say(t,mood){$("#say").textContent=t;otto.className.baseVal="otto "+(mood||"happy")+" bounce";clearTimeout(mt);mt=setTimeout(()=>otto.className.baseVal="otto",2600)}
+const any=a=>a[Math.floor(Math.random()*a.length)];
+let tt;function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("show"),2200)}
+function gain(n,why){const before=lvOf(st.xp);st.xp+=n;save();hud();const after=lvOf(st.xp);
+ if(after>before){toast(`Level up! You are now a ${LVL[after][1]}`);boom();say(`Promotion! You're a ${LVL[after][1]} now. I'll update your business card.`,"wow")}else toast(`+${n} points  ${why||""}`)}
+function badge(id){if(st.badges.includes(id))return;st.badges.push(id);save();hud();const b=BADGES.find(x=>x[0]===id);setTimeout(()=>{toast("Badge unlocked: "+b[1]);boom();say(`Ooh, the ${b[1]} badge! Shiny. Well earned!`,"wow")},900)}
+function right(base){st.streak++;st.best=Math.max(st.best,st.streak);const n=st.streak>=3?base*2:base;say(st.streak===3?any(LINES.streak):any(LINES.right),"happy");gain(n,st.streak>=3?`Streak x2`:"");badge("first");if(st.streak>=5)badge("fire")}
+function wrong(){st.streak=0;save();hud();say(any(LINES.wrong),"sad")}
+function discover(id){say(OTTO[id],"think");if(st.seen.includes(id))return;st.seen.push(id);gain(10,`Discovered ${id}`);if(st.seen.length>=M.length)badge("explorer")}
+/* confetti */
+const fx=$("#fx"),cx=fx.getContext("2d");let parts=[],raf=0;
+function boom(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;fx.width=innerWidth;fx.height=innerHeight;
+ const cols=["#0047AF","#ffffff","#7d94b8","#FF9700","#7a9a3a"];
+ for(let i=0;i<140;i++)parts.push({x:innerWidth/2,y:innerHeight*0.35,vx:(Math.random()-.5)*14,vy:Math.random()*-12-3,s:Math.random()*6+4,c:cols[i%5],r:Math.random()*6,life:90});
+ if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){cx.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.life-->0);
+ parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.r+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});
+ raf=parts.length?requestAnimationFrame(tick):0;if(!raf)cx.clearRect(0,0,fx.width,fx.height)}
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pickN=(a,n)=>shuf(a).slice(0,n);
+/* question bank */
+const TC=M.flatMap(m=>m.tc.map(([c,d])=>({c,d,m:m.id})));
+const FIXED=[
+["Which table is the Universal Journal in S/4HANA?",["ACDOCA","BSEG","MARA","VBAK"],"ACDOCA holds finance and controlling line items in one place. BSEG still exists for compatibility, MARA is the material master and VBAK holds sales order headers."],
+["Movement type 101 in MIGO means:",["Goods receipt for a purchase order","Goods issue to a cost center","Transfer between plants","Goods issue for a delivery"],"101 is the classic goods receipt. 201 issues to a cost center, 261 to a production order and 601 is goods issue for a delivery."],
+["The three-way match compares:",["Purchase order, goods receipt and invoice","Quote, order and delivery","Budget, actual and plan","Order, bill and payment"],"Invoice verification (MIRO) checks the invoice against what was ordered and what was received."],
+["What replaced separate customer and vendor masters in S/4HANA?",["Business Partner","Material master","Profit center","Info record"],"Business Partner is mandatory in S/4HANA; customer and supplier are roles on one BP."],
+["MRP produces which two things?",["Planned orders and purchase requisitions","Invoices and payments","Deliveries and bills","Budgets and assessments"],"MRP nets demand against supply, then proposes in-house production (planned orders) or purchasing (requisitions)."],
+["Which module answers 'which customers are most profitable'?",["CO (profitability analysis)","SD","FI-AR","MM"],"Margin analysis in CO-PA slices revenue and costs by customer, product and region."],
+["What does a usage decision in QM do?",["Releases or blocks stock after inspection","Creates a purchase order","Posts depreciation","Schedules maintenance"],"QA11 records the decision and can move stock from quality inspection to unrestricted or blocked."],
+["In S/4HANA, the go-forward warehouse solution is:",["EWM","Classic WM","IM only","APO"],"Classic WM is in the compatibility scope; SAP's strategic warehouse product is EWM."],
+["Which document creates the customer receivable in FI?",["The billing document","The sales order","The delivery","The quotation"],"Billing (VF01) posts the receivable and revenue. Orders and deliveries alone don't create a receivable."],
+["F110 is used for:",["The automatic payment run","Creating a G/L account","Running MRP","Settling an order"],"F110 selects due open items and pays them in one batch."],
+["Where do maintenance order costs usually end up?",["Settled to a cost center or asset","In the sales order","On the material master","In payroll"],"PM orders collect costs and settle them through CO."],
+["A WBS element belongs to which module?",["PS","PP","PM","SD"],"Work Breakdown Structure elements are the backbone of Project System."]];
+function bank(){
+ const qs=FIXED.map(([q,o,x])=>({q,a:o[0],o:shuf(o),x}));
+ TC.forEach(t=>{
+  qs.push({q:`You need to run ${t.c}. Which module are you working in?`,a:t.m,o:shuf([t.m,...pickN(M.map(m=>m.id).filter(i=>i!==t.m),3)]),x:`${t.c}: ${t.d}. That's ${byId[t.m].name}.`,big:t.c});
+  qs.push({q:`What does ${t.c} do?`,a:t.d,o:shuf([t.d,...pickN(TC.filter(o=>o.c!==t.c).map(o=>o.d),3)]),x:`${t.c} is in ${t.m}: ${t.d}.`});
+ });
+ M.forEach(m=>m.master.slice(0,3).forEach(md=>qs.push({q:`Which module owns this master data: ${md}?`,a:m.id,o:shuf([m.id,...pickN(M.map(x=>x.id).filter(i=>i!==m.id),3)]),x:`${md} is key master data in ${m.name}.`})));
+ return qs}
+/* arena */
+let game="quiz",timer=0;
+$("#games").querySelectorAll("button").forEach(b=>b.onclick=()=>{game=b.dataset.g;$("#games").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));start();say(LINES[game],"wow")});
+const A=()=>$("#arena");
+function start(){clearInterval(timer);({quiz:quiz,puzzle:puzzle})[game]()}
+function ask(q,onPick){ // renders options into arena, calls onPick(correct,btn)
+ const o=A().querySelector(".opts");o.innerHTML=q.o.map((t,i)=>`<button data-i="${i}">${esc(t)}</button>`).join("");
+ o.querySelectorAll("button").forEach(b=>b.onclick=()=>{const ok=q.o[+b.dataset.i]===q.a;
+  o.querySelectorAll("button").forEach(x=>{x.disabled=true;if(q.o[+x.dataset.i]===q.a)x.classList.add("ok")});
+  if(!ok){b.classList.add("no");A().classList.remove("shake");void A().offsetWidth;A().classList.add("shake")}else{b.classList.add("pop")}
+  onPick(ok)})}
+/* quiz */
+let qz;
+function quiz(){qz={qs:pickN(bank(),10),i:0,score:0};qNext()}
+function qNext(){
+ if(qz.i>=qz.qs.length){const s=qz.score;A().innerHTML=`<div class="meta">Quiz complete</div><div class="big">${s}/10</div><p class="q">${s===10?"Flawless. The auditors would be proud.":s>=7?"Strong work. You clearly know your way around the system.":s>=4?"Solid start. Explore a few more modules on the map and try again.":"Every consultant started somewhere. Read the module cards and come back."}</p><button class="pri" id="again">Play another 10</button>`;
+  if(s===10)badge("perfect");if(s>=7)boom();$("#again").onclick=quiz;return}
+ const q=qz.qs[qz.i];
+ A().innerHTML=`<div class="meta"><span>Question ${qz.i+1} of 10</span><span>Score ${qz.score}</span></div><p class="q">${esc(q.q)}</p><div class="opts"></div><div class="fb" id="fb"></div>`;
+ ask(q,ok=>{if(ok){qz.score++;right(10)}else wrong();
+  $("#fb").innerHTML=`<b>${ok?pickN(["Nailed it.","Correct!","Spot on.","Yes! Posted without errors."],1)[0]:"Not quite."}</b> ${esc(q.x)} <button class="pri" id="nx" style="margin-left:8px">${qz.i<9?"Next question":"See score"}</button>`;
+  $("#nx").onclick=()=>{qz.i++;qNext()};$("#nx").focus()})}
+/* puzzle */
+function puzzle(){
+ const todo=P.filter(p=>!st.puz.includes(p.id)),p=pickN(todo.length?todo:P,1)[0];let n=0;
+ const order=shuf(p.steps.map((s,i)=>i));
+ A().innerHTML=`<div class="meta"><span>Process puzzle</span><span>${st.puz.length}/${P.length} solved</span></div><p class="q">Put the ${esc(p.name.toLowerCase())} steps in order. Tap the first step, then the next.</p><div class="opts" id="pz"></div><div class="fb" id="fb"></div>`;
+ $("#pz").innerHTML=order.map(i=>`<button data-i="${i}"><b>${esc(p.steps[i][0])}</b><br><span style="font-size:14px;opacity:.8">${esc(p.steps[i][1].replace(/,/g,", "))}</span></button>`).join("");
+ $("#pz").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  if(+b.dataset.i===n){b.disabled=true;b.classList.add("ok");b.insertAdjacentHTML("afterbegin",`<span style="font-weight:600">${n+1}. </span>`);n++;
+   if(n===p.steps.length){gain(30,"Process solved");boom();if(!st.puz.includes(p.id)){st.puz.push(p.id);save();hud()}if(st.puz.length>=P.length)badge("process");
+    $("#fb").innerHTML=`<b>Solved!</b> That's ${esc(p.name.toLowerCase())} from start to finish. <button class="pri" id="again" style="margin-left:8px">Next puzzle</button>`;$("#again").onclick=puzzle}}
+  else{wrong();b.classList.add("no");A().classList.remove("shake");void A().offsetWidth;A().classList.add("shake");setTimeout(()=>b.classList.remove("no"),500);
+   $("#fb").textContent=`Not yet. Hint: "${p.steps[n][0]}" comes next. ${p.steps[n][2]}`}})}
+$("#reset").onclick=()=>{st={xp:0,streak:0,best:0,seen:[],badges:[],puz:[],asked:0};save();hud();start();toast("Fresh start. Good luck, Intern!")};
+
+/* ---------- visual stage ---------- */
+const ES={"FI-CO":"shared journal","FI-SD":"receivables, revenue","FI-MM":"inventory, payables","FI-HCM":"payroll postings","FI-PS":"asset capitalization","CO-SD":"margins","CO-PP":"order costs","CO-PS":"budgets, costs","CO-PM":"maintenance costs","CO-HCM":"people costs","MM-SD":"stock, availability","MM-PP":"requisitions, parts","MM-QM":"inspection lots","MM-EWM":"bin-level stock","MM-PM":"spare parts","MM-PS":"project materials","SD-EWM":"deliveries to pick","PP-QM":"in-process checks","PP-EWM":"line staging","PS-SD":"customer projects","LE-SD":"orders to ship","LE-MM":"goods movements","LE-EWM":"pick, pack, load","FI-LE":"freight costs"};
+let mode="module",play=0;
+const V=()=>$("#vsvg");
+const wrapT=(t,n)=>{const w=t.split(" "),L=[];let c="";w.forEach(x=>{if((c+" "+x).trim().length>n&&c){L.push(c);c=x}else c=(c+" "+x).trim()});L.push(c);return L};
+const RM=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("#vmods").innerHTML=M.map(m=>`<button data-m="${m.id}">${icS(m.id,20,"#0047AF")} ${m.id}</button>`).join("");
+$("#vmods").querySelectorAll("button").forEach(b=>b.onclick=()=>pick(b.dataset.m,true));
+$("#procs").innerHTML=P.map(p=>`<button data-p="${p.id}">${p.name}</button>`).join("");
+$("#procs").querySelectorAll("button").forEach(b=>b.onclick=()=>{proc=P.find(p=>p.id===b.dataset.p);step=-1;mode="process";drawProc()});
+function chips(){$("#vmods").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",mode==="module"&&b.dataset.m===sel));
+ $("#procs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",mode==="process"&&b.dataset.p===proc.id))}
+function drawModule(){
+ mode="module";chips();$(".stage").classList.remove("proc");$(".svgwrap").hidden=false;$("#pboard").hidden=true;const m=byId[sel],nb=rel(sel),dots=!RM();
+ let s=`<g id="zMaster"><text class="h" x="24" y="56">Master data it keeps</text>`;
+ m.master.slice(0,5).forEach((md,i)=>{const y=80+i*72;
+  s+=`<path class="flow" d="M244 ${y+25} C290 ${y+25} 290 270 330 270" stroke="#7d94b8" stroke-width="2" fill="none"/>
+  <rect x="24" y="${y}" width="220" height="50" rx="10" fill="#eaf1fb" stroke="#cfdcf0"/>
+  <ellipse cx="46" cy="${y+16}" rx="10" ry="4" fill="#7d94b8"/><path d="M36 ${y+16} v16 a10 4 0 0 0 20 0 v-16" fill="#7d5435"/>
+  ${wrapT(md,20).slice(0,2).map((l,j,a)=>`<text x="66" y="${y+(a.length>1?21+j*17:30)}" style="font-size:14px">${esc(l)}</text>`).join("")}`});
+ s+=`</g><g id="zLinks"><text class="h" x="760" y="40">Hands off to</text>`;
+ const n=nb.length,gap=n>1?400/(n-1):0;
+ nb.forEach(([o,t],i)=>{const y=n>1?70+i*gap:270,k=[sel,o].sort().join("-"),lab=ES[k]||ES[o+"-"+sel]||ES[sel+"-"+o]||"",id="e"+i;
+  s+=`<path id="${id}" d="M680 270 C760 270 760 ${y} 846 ${y}" stroke="#0047AF" stroke-opacity=".5" stroke-width="2.5" fill="none"/>
+  ${dots?`<circle r="6" fill="#0047AF"><animateMotion dur="${2+i*.3}s" repeatCount="indefinite"><mpath href="#${id}"/></animateMotion></circle><circle r="5" fill="#7d94b8"><animateMotion dur="${2.6+i*.3}s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#${id}"/></animateMotion></circle>`:""}
+  <g class="go" data-go="${o}" role="button" tabindex="0"><title>${esc(t)}</title><circle cx="880" cy="${y}" r="34" fill="#fff" stroke="#7d94b8" stroke-width="2"/>${ic(o,880,y-6,26,"#0047AF")}<text x="880" y="${y+20}" text-anchor="middle" style="font:600 13px Inter,sans-serif">${o}</text></g>
+  <text x="${n>4?792:770}" y="${y-12+(y<270?6:0)}" text-anchor="middle" style="font-size:13px;font-weight:600;fill:#0047AF">${esc(lab)}</text>`});
+ s+=`</g><g id="zMod"><rect x="320" y="60" width="360" height="410" rx="24" fill="#fff" stroke="#0047AF" stroke-width="3"/>
+ ${ic(m.id,620,104,56,"#0047AF")}<text x="344" y="104" style="font:600 34px 'Inter Tight',sans-serif;fill:#0047AF">${m.id}</text><text x="344" y="130" style="font-size:15px;fill:#4d5d78">${esc(m.name)}</text>`;
+ m.parts.forEach((p,i)=>{s+=`<rect class="cp" style="animation-delay:${i*.7}s" x="340" y="${150+i*60}" width="320" height="48" rx="10" fill="#eaf1fb"/><text x="358" y="${180+i*60}" style="font-size:15px">${esc(p)}</text>`});
+ s+=`</g><g id="zKeys"><text class="h" x="24" y="500">Keys to the kingdom</text>`;let x=24;
+ m.tc.forEach(([c,d])=>{const w=c.length*10+26;if(x+w>990)return;s+=`<g><title>${esc(d)}</title><rect x="${x}" y="512" width="${w}" height="34" rx="8" fill="#0047AF"/><text x="${x+13}" y="535" style="font:600 15px ui-monospace,Menlo,monospace;fill:#fff">${esc(c)}</text></g>`;x+=w+10});
+ V().innerHTML=s+"</g>";
+ V().querySelectorAll(".go").forEach(g=>{g.onclick=()=>pick(g.dataset.go);g.onkeydown=e=>{if(e.key==="Enter")pick(g.dataset.go)}});
+ lesson(`${m.id}, ${m.name}`,modLines(),"m:"+m.id);
+}
+const PI={
+clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8 11l1.5 1.5L12 10M8 16l1.5 1.5L12 15M14 11.5h2M14 16.5h2"/>',
+cart:ICON.SD,docpen:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 11h5M9 15h3M13 20l7-7 1.5 1.5-7 7H13z"/>',
+mail:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 7l9 6 9-6"/>',
+dolly:'<path d="M4 3h2l3 14h11"/><circle cx="10" cy="20" r="1.8"/><rect x="10" y="9" width="7" height="6"/><rect x="11.5" y="4" width="5" height="5"/>',
+inv:'<path d="M14 3H6v18h9"/><path d="M14 3v4h4v5M9 9h4M9 13h3"/><circle cx="17.5" cy="17" r="4"/><path d="M17.5 15v4M16 16h2.3a.8.8 0 0 1 0 1.5h-1.6a.8.8 0 0 0 0 1.5H19"/>',
+magdoc:'<path d="M13 3H6v18h6"/><path d="M13 3v4h4v3M9 9h3M9 13h2"/><circle cx="16" cy="15" r="3.5"/><path d="M18.5 17.5 21 20"/>',
+doccheck:'<path d="M14 3H6v18h7"/><path d="M14 3v4h4v5M9 9h4M9 13h3"/><circle cx="17.5" cy="17" r="4"/><path d="M15.8 17l1.2 1.2 2.3-2.4"/>',
+bank:'<path d="M3 9l9-5 9 5zM5 10v7M9.5 10v7M14.5 10v7M19 10v7M3 20h18"/>',
+quote:'<path d="M4 4h16v12H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+box:ICON.MM,truck:ICON.LE,people:ICON.HCM,pie:ICON.CO,factory:ICON.PP,wrench:ICON.PM,
+chart:'<path d="M3 21h18M6 17V11M11 17V6M16 17v-8M21 17V4" />',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8v3H8zM8.5 14h.01M12 14h.01M15.5 14h.01M8.5 17.5h.01M12 17.5h.01M15.5 17.5h.01"/>',
+book:'<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h3v3h-3z"/>',
+bldg:'<path d="M4 21V5l8-2v18M12 8h8v13M2 21h20M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2"/>',
+lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2"/>',
+bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/>',
+doc:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 11h6M9 15h6"/>',
+list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="5" cy="6" r="1.3"/><circle cx="5" cy="12" r="1.3"/><circle cx="5" cy="18" r="1.3"/>',
+ok:'<circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/>'};
+const pic=(k,sz,col)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true" fill="none" stroke="${col}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${PI[k]||""}</svg>`;
+function drawProc(){
+ mode="process";chips();const e=E2E.find(x=>x.id===proc.id);stopAuto();
+ $(".stage").classList.add("proc");$(".svgwrap").hidden=true;const B=$("#pboard");B.hidden=false;
+ const file=({p2p:"procure-to-pay",o2c:"order-to-cash",p2p2:"plan-to-produce",r2r:"record-to-report",maint:"request-to-repair"})[e.id];
+ B.innerHTML=`<div class="bhead"><h3>${esc(e.mod)}: ${esc(e.name)}, end to end</h3><p>${esc(e.sub)}</p></div><video id="pvid" controls playsinline preload="none" poster="videos/posters/${file}.jpg" src="videos/story/${file}-story.mp4"></video>`;
+ const v=$("#pvid");v.onended=()=>{if(!(st.watched||[]).includes(proc.id)){st.watched=[...(st.watched||[]),proc.id];save();gain(15,"Story watched")}};
+ paintRing();
+}
+function showStep(){
+ if(mode!=="process")return;
+ $("#pboard").querySelectorAll(".bs").forEach(b=>{const i=+b.dataset.i;b.classList.toggle("on",i===step);b.classList.toggle("past",i<step)});
+ const cur=$("#pboard").querySelector(".bs.on");if(cur){const sc=cur.closest(".scroll");sc.scrollTo({left:cur.offsetLeft-sc.clientWidth/2+cur.offsetWidth/2,behavior:RM()?"auto":"smooth"})}
+ paintRing();
+ if(step===proc.steps.length-1){if(!(st.watched||[]).includes(proc.id)){st.watched=[...(st.watched||[]),proc.id];gain(15,"Process watched")}}
+}
+const ANA={FI:"Think of FI as the company's official diary of money. Every euro in or out is written down, and the auditors read this diary.",
+CO:"If FI is the diary, CO is the detective. It asks: which department spent this, and was it worth it?",
+SD:"SD is the shop counter. A customer asks, you quote, they order, you ship, and you send the bill.",
+MM:"MM is the company's shopping trolley and pantry. It buys what's needed and knows exactly what's on the shelves.",
+LE:"LE is the delivery van. Once something is sold or bought, LE gets it physically from A to B.",
+PP:"PP is the kitchen. The bill of materials is the recipe, the routing is the cooking steps, and MRP writes the shopping list.",
+QM:"QM is the food taster. Nothing gets served until it passes the test.",
+PM:"PM is the factory's mechanic. It fixes machines when they break and services them before they do.",
+EWM:"EWM is a super-organised librarian for the warehouse. Every item has an exact shelf, and it knows the fastest way to fetch it.",
+PS:"PS is the project manager's notebook. A big job is broken into pieces, and each piece gets its own budget.",
+HCM:"HCM is the people office: who works here, in which team, how many hours, and what they get paid."};
+const lc=t=>t.charAt(0).toLowerCase()+t.slice(1);
+const list=a=>a.length>1?a.slice(0,-1).join(", ")+" and "+a[a.length-1]:a[0];
+function modLines(){const m=byId[sel],nb=rel(sel),first=m.what.split(". ")[0].replace(/\.$/,"")+".";
+ return[{t:`Hoo! Let's meet ${m.id}, short for ${m.name}. ${/^(Records|Runs|Plans|Builds|Keeps|Moves)\b/.test(first)?m.id+" "+lc(first):"In a nutshell: "+lc(first)}`,hi:"zMod"},
+ {t:ANA[m.id],hi:"zMod"},
+ {t:`Inside ${m.id} there are ${m.parts.length} main parts: ${list(m.parts)}. Watch them light up one by one.`,hi:"zMod"},
+ {t:`On the left is its master data, the records you set up once and reuse every day: ${list(m.master)}.`,hi:"zMaster"},
+ {t:`${m.id} never works alone. It hands off to ${list(nb.map(x=>x[0]))}. Here's one: ${nb[0][1]} See the dots travelling? That's data moving.`,hi:"zLinks"},
+ {t:`People get into ${m.id} with transaction codes. ${m.tc[0][0]} lets you ${lc(m.tc[0][1])}, and ${m.tc[1][0]} lets you ${lc(m.tc[1][1])}. Hover any pink key to see what it does.`,hi:"zKeys"},
+ {t:`${OTTO[m.id]} Ready to test yourself? The module quiz is waiting below.`,hi:null}]}
+function procLines(){const e=E2E.find(x=>x.id===proc.id);return e.s.map((x,i)=>({t:`${i===0?`Let's walk through ${e.name.toLowerCase()}, ${e.sub.toLowerCase()}. `:""}${x.b[0]}. ${x.b[1]}. The transaction is ${x.tc}, ${x.tl.toLowerCase()}. ${x.o}`,step:i,title:`Step ${i+1}: ${x.t}`}))}
+/* lesson engine */
+let les={title:"",lines:[]},li=0,typ=0,tts=null,voice=false,auto=false,autoT=0;
+const big=$("#bigotto");big.innerHTML=$("#ottoart").outerHTML.replace('id="ottoart"','');
+function lesson(title,lines,key){les={title,lines,key};li=0;stopAuto();showLine()}
+function showLine(){
+ const l=les.lines[li];if(!l)return;
+ $("#ntitle").textContent=l.title||les.title;
+ $("#ldots").innerHTML=les.lines.map((_,i)=>`<button class="${i===li?"on":i<li?"done":""}" data-i="${i}" aria-label="Part ${i+1}"></button>`).join("");
+ $("#ldots").querySelectorAll("button").forEach(b=>b.onclick=()=>{stopAuto();li=+b.dataset.i;showLine()});
+ $("#pnote").textContent=`${li+1} of ${les.lines.length}`;$("#prev").disabled=li===0;$("#next").textContent=li<les.lines.length-1?"Next":"Done";
+ if(mode==="module")["zMod","zMaster","zLinks","zKeys"].forEach(z=>{const g=document.getElementById(z);if(g){g.classList.toggle("dim",!!l.hi&&l.hi!==z);g.classList.toggle("hi",l.hi===z)}});
+ if(l.step!=null){step=l.step;showStep()}
+ typeIt(l.t);if(voice&&tts)speakIt(l.t);
+}
+function typeIt(t){clearInterval(typ);const el=$("#line");big.classList.add("talk");
+ if(RM()){el.textContent=t;if(!voice)setTimeout(()=>big.classList.remove("talk"),600);return}
+ let i=0;el.textContent="";typ=setInterval(()=>{i+=2;el.textContent=t.slice(0,i);if(i>=t.length){clearInterval(typ);if(!(voice&&tts))big.classList.remove("talk");if(auto&&!(voice&&tts))autoT=setTimeout(nextLine,Math.min(6000,1400+t.length*25))}},22)}
+function speakIt(t){big.classList.add("talk");const my=li;tts.speak(t,{voice:"rounded"}).then(()=>{big.classList.remove("talk");if(auto&&my===li)autoT=setTimeout(nextLine,600)}).catch(e=>{big.classList.remove("talk");if(e&&e.code==="not_granted"){voice=false;tts=null;$("#voice").hidden=true}})}
+function nextLine(){if(li<les.lines.length-1){li++;showLine()}else{stopAuto();if(les.key&&!(st.lessons||[]).includes(les.key)){st.lessons=[...(st.lessons||[]),les.key];gain(10,"Lesson complete")}say("That's the lesson! Pick another module, or test yourself in the quiz.","happy")}}
+function stopAuto(){auto=false;clearTimeout(autoT);$("#play").textContent="Play all"}
+$("#next").onclick=()=>{stopAuto();nextLine()};
+$("#prev").onclick=()=>{stopAuto();if(li>0){li--;showLine()}};
+$("#play").onclick=()=>{if(auto){stopAuto();tts&&tts.stop();return}auto=true;$("#play").textContent="Pause";if(li>=les.lines.length-1)li=0;showLine()};
+$("#voice").onclick=()=>{voice=!voice;$("#voice").setAttribute("aria-pressed",voice);$("#voice").textContent=voice?"Voice on":"Voice off";if(voice)speakIt(les.lines[li].t);else{tts.stop();big.classList.remove("talk")}};
+window.claude?.use?.("tts").then(t=>{if(t){tts=t;$("#voice").hidden=false}}).catch(()=>{});
+/* ---------- integration processes ---------- */
+const IC={HCM:"#c2185b",PS:"#5a4fa3",SD:"#2a8a8a",MM:"#3a9a4a",FI:"#2f6db5",LE:"#e07b1a",QM:"#7a4fa3",PP:"#a8480f",EWM:"#b3263f",CO:"#1f3f6b"};
+const IG=[
+{id:"tp",name:"Third-party order",g:0,mods:"SD, MM, FI",sub:"You sell a product you never keep in stock. Your supplier ships it straight to your customer.",steps:[
+{m:"SD",t:"Sales order",tc:"VA01",say:"We sell 200 office chairs to our customer Huda. We don't make or stock these chairs, so Faisal enters the sales order and the item category becomes TAS, which means third-party.",link:"Saving the sales order creates a purchase requisition in MM automatically."},
+{m:"MM",t:"Purchase requisition",tc:"ME53N",say:"A purchase requisition for the chairs appears on its own, with Huda's address as the delivery address.",link:"It stays linked to the sales order item, so the sale and the purchase can be traced to each other."},
+{m:"MM",t:"Purchase order",tc:"ME21N",say:"Reem turns the requisition into a purchase order to the chair maker. The ship-to address is Huda, not our warehouse.",link:"The chairs will never enter our stock, so there is no inventory posting."},
+{m:"LE",t:"Supplier ships to customer",tc:"none",say:"The chair maker delivers the 200 chairs straight to Huda. We create no delivery and post no goods issue.",link:"A goods receipt without stock (statistical) can be posted if the company wants to track it."},
+{m:"MM",t:"Supplier invoice",tc:"MIRO",say:"The chair maker invoices us, and Noura posts the invoice against the purchase order.",link:"FI: debit cost of goods sold, credit supplier. No inventory is involved."},
+{m:"SD",t:"Bill the customer",tc:"VF01",say:"Now we bill Huda for the chairs we sold her. Billing uses the quantity from the supplier's invoice.",link:"FI: debit customer, credit revenue. Our margin is the revenue minus the supplier's cost."}]},
+{id:"ip",g:0,name:"Individual purchase order",mods:"SD, MM, LE, FI",sub:"You buy goods for one specific customer order, and they pass through your warehouse.",steps:[
+{m:"SD",t:"Sales order",tc:"VA01",say:"A customer orders a special machine part. The item category is TAB, which means individual purchase order.",link:"The sales order creates a purchase requisition in MM automatically."},
+{m:"MM",t:"Purchase order",tc:"ME21N",say:"Purchasing converts the requisition into a purchase order. This time the goods come to our own warehouse.",link:"The purchase order stays tied to the sales order item."},
+{m:"MM",t:"Goods receipt to sales order stock",tc:"MIGO",say:"The part arrives. Yousef posts the goods receipt, and the stock is reserved for this one customer.",link:"Movement type 101 into sales order stock (special stock E). Nobody else can use it."},
+{m:"LE",t:"Delivery and goods issue",tc:"VL01N",say:"We pick and ship the part, and post the goods issue from that reserved stock.",link:"Movement type 601. FI: debit cost of goods sold, credit inventory."},
+{m:"SD",t:"Bill the customer",tc:"VF01",say:"Finally we bill the customer for the part.",link:"FI: debit customer, credit revenue."}]},
+{id:"sto",g:0,name:"Stock transfer between plants",mods:"MM, SD, LE",sub:"Moving stock from one of your plants to another using a stock transport order.",steps:[
+{m:"MM",t:"Stock transport order",tc:"ME21N",say:"The Jeddah plant needs chairs from the Riyadh plant. Purchasing creates a stock transport order, with Riyadh as the supplying plant.",link:"It is a purchase order (type UB), but the supplier is our own plant."},
+{m:"SD",t:"Outbound delivery",tc:"VL10B",say:"Riyadh creates an outbound delivery from the stock transport order, just like for a customer.",link:"This is where MM hands the job over to SD and LE shipping."},
+{m:"LE",t:"Goods issue",tc:"VL02N",say:"The truck leaves Riyadh. The goods issue moves the chairs into stock in transit.",link:"Movement type 641. The stock leaves Riyadh, but no one can use it yet."},
+{m:"MM",t:"Goods receipt at Jeddah",tc:"MIGO",say:"The chairs arrive in Jeddah and the receiving plant posts the goods receipt.",link:"Movement type 101. Stock in transit becomes usable stock in Jeddah."},
+{m:"FI",t:"Accounting result",tc:"auto",say:"Within one company, the value simply moves from one plant to another. There is no sale and no profit.",link:"Between two different company codes, SD bills the other company (intercompany billing) and MM posts its invoice."}]},
+{id:"ret",g:0,name:"Customer returns",mods:"SD, LE, MM, QM, FI",sub:"A customer sends goods back. You check them and give a credit.",steps:[
+{m:"SD",t:"Returns order",tc:"VA01",say:"Huda sends back 5 damaged chairs. Faisal creates a returns order (type RE) with a reason for the return.",link:"It references the original invoice, so prices and quantities are copied."},
+{m:"LE",t:"Returns delivery",tc:"VL01N",say:"The warehouse creates a returns delivery to receive the chairs.",link:"It is a delivery in the opposite direction, from the customer to us."},
+{m:"MM",t:"Post goods receipt",tc:"VL02N",say:"The chairs arrive and the receipt is posted into blocked stock, so nobody sells them by mistake.",link:"Movement type 651 into blocked returns stock."},
+{m:"QM",t:"Inspect and decide",tc:"MIGO",say:"Lama inspects them. Good chairs go back into usable stock, damaged ones are scrapped.",link:"Movement 453 releases them to usable stock. Movement 551 scraps them, and FI posts the loss."},
+{m:"SD",t:"Credit memo",tc:"VF01",say:"Last, we give Huda a credit memo for the returned chairs.",link:"FI: debit sales returns (revenue reduction), credit customer."}]},
+{id:"con",g:0,name:"Customer consignment",mods:"SD, LE, MM, FI",sub:"Your goods sit at the customer's site, but they stay yours until the customer uses them.",steps:[
+{m:"SD",t:"Fill-up order",tc:"VA01",say:"We agree to keep 100 boxes of bolts at Huda's warehouse. Faisal creates a consignment fill-up order (type CF).",link:"No price and no billing. The goods stay ours."},
+{m:"LE",t:"Ship to customer site",tc:"VL01N",say:"We deliver the boxes and post the goods issue.",link:"Movement type 631. The stock moves into special stock W at the customer. No FI posting, because we still own it."},
+{m:"MM",t:"Customer uses the goods",tc:"MB58",say:"Each month Huda tells us how many boxes they used. We can see the consignment stock per customer.",link:"The stock is still valued in our books."},
+{m:"SD",t:"Consignment issue",tc:"VA01",say:"For the 30 boxes used, Faisal creates a consignment issue (type CI) and posts the goods issue.",link:"Movement type 633. Now ownership passes. FI: debit cost of goods sold, credit inventory."},
+{m:"SD",t:"Bill the customer",tc:"VF01",say:"Then we bill Huda for exactly the 30 boxes used.",link:"FI: debit customer, credit revenue. Pick-up (CP) and returns (CR) handle anything that comes back."}]},
+{id:"sub",g:0,name:"Subcontracting",mods:"MM, PP, FI",sub:"A supplier finishes a product for you using components you send them.",steps:[
+{m:"MM",t:"Subcontracting purchase order",tc:"ME21N",say:"We need 200 painted chair frames. Reem creates a purchase order with item category L, which means subcontracting.",link:"The bill of materials from PP lists the components we must send: 200 raw frames."},
+{m:"MM",t:"Send components",tc:"MIGO",say:"Yousef sends the raw frames to the painter.",link:"Movement type 541. The frames become special stock O at the supplier. They are still ours."},
+{m:"PP",t:"Supplier does the work",tc:"none",say:"The supplier paints the frames. Our system just waits.",link:"Monitor what the supplier holds with ME2O."},
+{m:"MM",t:"Goods receipt",tc:"MIGO",say:"The painted frames arrive. One goods receipt does two things at once.",link:"Movement 101 receives the painted frames, and 543 uses up the raw frames at the supplier automatically."},
+{m:"FI",t:"Supplier invoice",tc:"MIRO",say:"The painter invoices only the painting service, not the frames.",link:"FI: the finished stock value = our components + the service fee. Debit GR/IR, credit supplier."}]},
+{id:"mto",name:"Make to order",g:1,mods:"SD, PP, MM, CO, FI",sub:"A customer orders a product that you build only for them, and you see the profit of that one order.",steps:[
+{m:"SD",t:"Sales order",tc:"VA01",say:"Al-Waha orders 50 custom reception desks in their colours. Faisal enters the sales order.",link:"The order item passes its requirement to PP, tied to this sales order."},
+{m:"PP",t:"Planning run",tc:"MD02",say:"Majed runs MRP for the order. It plans the desks and the parts needed, just for Al-Waha.",link:"Planned orders for production, and purchase requisitions in MM for missing parts."},
+{m:"PP",t:"Production order",tc:"CO01",say:"The planned order becomes a production order. Components are issued to the shop floor.",link:"MM issues the components (movement 261). Their cost lands on the production order in CO."},
+{m:"PP",t:"Confirm and receive",tc:"CO11N",say:"Salem confirms the work and the finished desks go into stock reserved for Al-Waha.",link:"Labour and machine time are charged from cost center rates. Goods receipt 101 into sales order stock."},
+{m:"SD",t:"Deliver and bill",tc:"VF01",say:"We deliver the desks and bill Al-Waha.",link:"FI: cost of goods sold and revenue. Both flow to profitability analysis (CO-PA)."},
+{m:"CO",t:"Order profitability",tc:"KE30",say:"Abdullah checks the result: revenue against actual cost for this one sales order.",link:"Settlement moves any production variances to CO-PA, so the margin is complete."}]},
+{id:"pay",name:"Payroll posting",g:1,mods:"HCM, FI, CO",sub:"Salaries are calculated in HR and land in finance and on the right cost centers.",steps:[
+{m:"HCM",t:"Employee master data",tc:"PA30",say:"Every employee has an HR record: their salary, and the cost center they belong to.",link:"The organizational assignment links each employee to a CO cost center."},
+{m:"HCM",t:"Run payroll",tc:"PC00_M99_CALC",say:"At month end, HR runs payroll and calculates gross pay, allowances, deductions and net pay.",link:"Payroll results are stored in HCM. Nothing is in finance yet."},
+{m:"FI",t:"Post to accounting",tc:"PC00_M99_CIPE",say:"The posting run sends the payroll results to finance.",link:"FI: debit salary expense, credit payables to employees and to GOSI. The posting is automatic."},
+{m:"CO",t:"Costs on cost centers",tc:"KSB1",say:"Each salary lands on the employee's own cost center, so managers see their team's cost.",link:"The same posting updates FI and CO at once, in the Universal Journal."},
+{m:"FI",t:"Pay the employees",tc:"F110",say:"Finally, the bank transfer pays everyone's net salary.",link:"FI: debit payables to employees, credit bank."}]}];
+let ig=IG[0],igs=0,igT=0;
+function igDraw(){
+ $("#igchips").innerHTML=["Logistics","Finance, production and people"].map((g,k)=>`<div class="pick"><span>${g}</span><div class="chips">${IG.filter(p=>p.g===k).map(p=>`<button data-i="${p.id}" aria-pressed="${p===ig}">${esc(p.name)}</button>`).join("")}</div></div>`).join("");
+ $("#igchips").querySelectorAll("button").forEach(b=>b.onclick=()=>{ig=IG.find(p=>p.id===b.dataset.i);igs=0;igStop();igDraw()});
+ $("#ighead").innerHTML=`<h3>${esc(ig.name)}</h3><p>${esc(ig.sub)}</p><div class="igmods">${ig.mods.split(", ").map(m=>`<span style="background:${IC[m]}">${m}</span>`).join("")}</div>`;
+ $("#igrow").innerHTML=ig.steps.map((s,i)=>`${i?'<span class="igarrow" aria-hidden="true">&#8594;</span>':""}<button class="igstep" data-i="${i}" style="--c:${IC[s.m]}"><span class="ign">${i+1}</span><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="${IC[s.m]}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICON[s.m]||ICON.FI}</g></svg><b>${esc(s.t)}</b><small><i style="background:${IC[s.m]}">${s.m}</i>${s.tc==="none"||s.tc==="auto"?"":esc(s.tc)}</small></button>`).join("");
+ $("#igrow").querySelectorAll(".igstep").forEach(b=>b.onclick=()=>{igStop();igs=+b.dataset.i;igShow()});
+ igShow()}
+function igShow(){const s=ig.steps[igs];
+ $("#igrow").querySelectorAll(".igstep").forEach(b=>{const i=+b.dataset.i;b.classList.toggle("on",i===igs);b.classList.toggle("past",i<igs)});
+ const cur=$("#igrow").querySelector(".igstep.on");if(cur){const sc=$("#igrow");sc.scrollTo({left:cur.offsetLeft-sc.clientWidth/2+cur.offsetWidth/2,behavior:"smooth"})}
+ $("#igstep").textContent=`Step ${igs+1} of ${ig.steps.length}: ${s.t}${s.tc==="none"||s.tc==="auto"?"":" ("+s.tc+")"}`;
+ $("#igsay").textContent=s.say;$("#iglink").innerHTML=`<b style="color:${IC[s.m]}">${s.m} link:</b> ${esc(s.link)}`;
+ const box=$("#igtalk");box.classList.remove("pop");void box.offsetWidth;box.classList.add("pop");
+ $("#igprev").disabled=igs===0;$("#ignext").textContent=igs===ig.steps.length-1?"Finish":"Next";
+ if(igs===ig.steps.length-1){st.ig=st.ig||[];if(!st.ig.includes(ig.id)){st.ig.push(ig.id);save();gain(15,"Integration process learned")}}}
+function igStop(){clearInterval(igT);igT=0;$("#igplay").textContent="Play all";$("#igplay").setAttribute("aria-pressed","false")}
+$("#igprev").onclick=()=>{igStop();if(igs>0){igs--;igShow()}};
+$("#ignext").onclick=()=>{igStop();if(igs<ig.steps.length-1){igs++;igShow()}else{const i=IG.indexOf(ig);ig=IG[(i+1)%IG.length];igs=0;igDraw()}};
+$("#igplay").onclick=()=>{if(igT){igStop();return}$("#igplay").textContent="Pause";$("#igplay").setAttribute("aria-pressed","true");igs=0;igShow();igT=setInterval(()=>{if(igs<ig.steps.length-1){igs++;igShow()}else igStop()},6000)};
+$("#igbird").innerHTML=$("#bigotto").innerHTML;
+igDraw();
+/* glossary: Sally explains a term */
+$("#glo").innerHTML=G.map(([t,d],i)=>`<button data-g="${i}"><b>${t}</b>${d}<i>Have Sally explain it</i></button>`).join("");
+$("#glo").querySelectorAll("button").forEach(b=>b.onclick=()=>{const[t,d]=G[+b.dataset.g];
+ lesson(t,[{t:`${t}? Great question. ${d}`,hi:null},{t:`Keep an eye out for it as you explore the modules above. It shows up more often than my reading glasses.`,hi:null}]);
+ $("#viz").scrollIntoView({behavior:RM()?"auto":"smooth"})});
+
+
+hud();if(st.xp>0)say(`Welcome back, ${LVL[lvOf(st.xp)][1]}! You have ${st.xp} points. Shall we earn some more?`,"happy");detail();drawProc();start();
+
+
+}
+</script>
+</body>
+</html>
