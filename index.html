@@ -141,12 +141,12 @@ footer{color:var(--mute);font-size:14px}
 .timer i{display:block;height:100%;background:var(--rose);width:100%}
 .igcard{background:#fff;border:2px solid var(--line);border-radius:18px;padding:clamp(14px,2vw,24px);margin-top:16px}
 .igmods{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}.igmods span{color:#fff;font:600 13px Inter;border-radius:6px;padding:2px 9px}
-.igrow{display:flex;align-items:stretch;gap:6px;padding:8px 4px 12px;overflow-x:auto}
+.igrow{display:flex;align-items:stretch;gap:6px;padding:16px 4px 12px 12px;overflow-x:auto}
 .igarrow{align-self:center;color:var(--dusk);font-size:22px;flex:none}
 .igstep{flex:1 0 140px;max-width:200px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 10px;position:relative;transition:transform .3s,border-color .3s,background .3s;opacity:.7}
 .igstep svg{width:38px;height:38px}.igstep b{font:600 15px/1.2 "Inter Tight",sans-serif}
 .igstep small{display:flex;gap:6px;align-items:center;font:600 13px ui-monospace,monospace;color:var(--mute)}.igstep small i{font-style:normal;color:#fff;border-radius:5px;padding:1px 6px;font-family:Inter}
-.ign{position:absolute;top:-10px;left:-8px;width:26px;height:26px;border-radius:50%;background:var(--dusk);color:#fff;font:700 13px/26px Inter}
+.ign{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1!important;position:absolute;top:-10px;left:-8px;width:26px;height:26px;border-radius:50%;background:var(--dusk);color:#fff;font:700 13px/26px Inter}
 .igstep.past{opacity:1}.igstep.past .ign{background:var(--c)}
 .igstep.on{opacity:1;border-color:var(--c);background:#fff;transform:translateY(-6px);box-shadow:0 10px 24px rgba(11,31,68,.14)}.igstep.on .ign{background:var(--c)}
 .igtalk{display:grid;grid-template-columns:90px 1fr;gap:16px;align-items:start;background:var(--bg2);border-radius:14px;padding:16px;margin-top:8px}
@@ -269,7 +269,7 @@ table.mt{width:100%;border-collapse:collapse;font-size:14px}
 .glo i{display:block;font-style:normal;font-size:14px;color:var(--rose);margin-top:4px}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@media(max-width:600px){.igrow{flex-direction:column;overflow:visible;padding:12px 4px}.igstep{flex:none;max-width:none;flex-direction:row;text-align:left;padding:10px 12px 10px 22px}.igstep.on{transform:none}.igstep svg{width:30px;height:30px;flex:none}.igstep b{flex:1}.igarrow{transform:rotate(90deg);align-self:center;line-height:1}.ign{top:50%;left:-12px;margin-top:-13px}#igchips .pick>span,.pick>span{width:auto}.pick{flex-direction:column;align-items:stretch;gap:6px}.chips button{padding:6px 12px}}
+@media(max-width:600px){.igrow{flex-direction:column;overflow:visible;padding:12px 4px 12px 16px}.igstep{flex:none;max-width:none;flex-direction:row;text-align:left;padding:10px 12px 10px 22px}.igstep.on{transform:none}.igstep svg{width:30px;height:30px;flex:none}.igstep b{flex:1}.igarrow{transform:rotate(90deg);align-self:center;line-height:1}.ign{top:50%;left:-12px;margin-top:-13px}#igchips .pick>span,.pick>span{width:auto}.pick{flex-direction:column;align-items:stretch;gap:6px}.chips button{padding:6px 12px}}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,.node{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,71,175,.15)}video{max-width:100%}
 </style>
 <!-- Google Analytics -->
